@@ -1,0 +1,1478 @@
+<!-- ================= Юг AI ассистент (v7.0 — статусы «в сети/был(а)», голосовые как раньше, без быстрых ответов, без GigaChat) ================= -->
+<style id="ugai-styles">
+#ugai-root{position:fixed!important;right:18px!important;bottom:18px!important;z-index:2147483647!important;font-family:'Inter','Roboto',-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:14px;line-height:1.45;color:#fff;text-align:left;display:block!important;visibility:visible!important;opacity:1!important}
+#ugai-root.ugai-closed{display:none!important}
+#ugai-root *,#ugai-root *::before,#ugai-root *::after{box-sizing:border-box}
+.ugai-fab-wrap,.ugai-fab-wrap *,.ugai-fab-wrap *::before,.ugai-fab-wrap *::after{box-sizing:border-box}
+#ugai-root .ugai-mic-inline{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#2b2210;border:1px solid #d49400;color:#ffcc66;vertical-align:middle;margin:0 3px;flex-shrink:0;box-shadow:0 0 6px rgba(243,159,0,.25)}
+#ugai-root .ugai-mic-inline svg{width:12px;height:12px;display:block}
+
+/* ===== FAB ===== */
+.ugai-fab-wrap{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;animation:ugaiWrapIn .35s cubic-bezier(.34,1.56,.64,1) both;-webkit-animation:ugaiWrapIn .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes ugaiWrapIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@-webkit-keyframes ugaiWrapIn{from{opacity:0;-webkit-transform:translateY(12px) scale(.95);transform:translateY(12px) scale(.95)}to{opacity:1;-webkit-transform:translateY(0) scale(1);transform:translateY(0) scale(1)}}
+.ugai-fab{position:relative;width:96px;height:96px;border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle,rgba(15,26,46,.96) 0%,rgba(10,18,32,.92) 58%,rgba(10,18,32,0) 78%);display:flex!important;align-items:center;justify-content:center;padding:0;overflow:visible;transition:transform .35s cubic-bezier(.34,1.56,.64,1),-webkit-transform .35s cubic-bezier(.34,1.56,.64,1);-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform}
+.ugai-fab::before{content:'';position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;box-shadow:0 8px 22px rgba(0,0,0,.45);pointer-events:none;z-index:0}
+.ugai-fab:hover{transform:scale(1.08);-webkit-transform:scale(1.08)}
+.ugai-fab:active{transform:scale(.97);-webkit-transform:scale(.97)}
+.ugai-fab-stage{position:relative;z-index:1;width:94px;height:94px;display:flex;align-items:center;justify-content:center;pointer-events:none;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+.ugai-logo-frame{position:relative;z-index:3;width:50px;height:50px;border-radius:50%;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:3px;overflow:hidden;box-shadow:0 0 18px rgba(243,159,0,.55),0 0 42px rgba(243,159,0,.25);animation:ugaiLogoFloat 3.6s ease-in-out infinite;-webkit-animation:ugaiLogoFloat 3.6s ease-in-out infinite;will-change:transform}
+.ugai-logo-img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;transform:scale(.92);-webkit-transform:scale(.92)}
+@keyframes ugaiLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
+@-webkit-keyframes ugaiLogoFloat{0%,100%{-webkit-transform:translateY(0) scale(1);transform:translateY(0) scale(1)}50%{-webkit-transform:translateY(-5px) scale(1.03);transform:translateY(-5px) scale(1.03)}}
+.ugai-ring{position:absolute;top:50%;left:50%;border-radius:50%;pointer-events:none;transform-origin:50% 50%;-webkit-transform-origin:50% 50%;will-change:transform}
+.ugai-ring-1{width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid rgba(243,159,0,.18);border-top-color:#f39f00;border-right-color:#ffcc66;box-shadow:0 0 12px rgba(243,159,0,.45);animation:ugaiSpinCW 2.4s linear infinite;-webkit-animation:ugaiSpinCW 2.4s linear infinite}
+.ugai-ring-1::after{content:'';position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#ffcc66;box-shadow:0 0 10px #f39f00}
+.ugai-ring-2{width:78px;height:78px;margin:-39px 0 0 -39px;border:2px dashed rgba(243,159,0,.55);border-left-color:#ffb020;border-right-color:#f39f00;animation:ugaiSpinCCW 3.2s linear infinite;-webkit-animation:ugaiSpinCCW 3.2s linear infinite}
+.ugai-ring-3{width:92px;height:92px;margin:-46px 0 0 -46px;border:2px solid rgba(74,124,255,.16);border-left-color:#4a7cff;border-bottom-color:#6b93ff;box-shadow:0 0 14px rgba(74,124,255,.35);animation:ugaiSpinCW 4.2s linear infinite;-webkit-animation:ugaiSpinCW 4.2s linear infinite}
+.ugai-ring-3::after{content:'';position:absolute;bottom:-4px;right:14px;width:6px;height:6px;border-radius:50%;background:#7aa2ff;box-shadow:0 0 9px #4a7cff}
+@keyframes ugaiSpinCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@-webkit-keyframes ugaiSpinCW{from{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+@keyframes ugaiSpinCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@-webkit-keyframes ugaiSpinCCW{from{-webkit-transform:rotate(360deg);transform:rotate(360deg)}to{-webkit-transform:rotate(0deg);transform:rotate(0deg)}}
+
+/* ===== ОКНО ЧАТА ===== */
+.ugai-win{position:absolute;right:0;bottom:104px;width:380px;max-width:calc(100vw - 32px);height:min(640px,calc(100vh - 140px));background:linear-gradient(180deg,#0f1730 0%,#0a0f1e 100%);border:1px solid rgba(243,159,0,.25);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(243,159,0,.12);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.96);-webkit-transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1),-webkit-transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ugai-win.is-open{opacity:1;transform:translateY(0) scale(1);-webkit-transform:translateY(0) scale(1);pointer-events:auto}
+.ugai-head{display:flex;align-items:center;gap:9px;padding:9px 12px;background:linear-gradient(135deg,rgba(243,159,0,.16),rgba(243,159,0,.04));border-bottom:1px solid rgba(243,159,0,.2);flex-shrink:0}
+.ugai-ava{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;box-shadow:0 0 12px rgba(243,159,0,.45);border:1.5px solid rgba(243,159,0,.75)}
+.ugai-ava img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;transform:scale(.92);-webkit-transform:scale(.92)}
+.ugai-head__info{flex:1;min-width:0;overflow:hidden}
+.ugai-head__name{font-size:13px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ugai-head__status{display:block;font-size:10.5px;color:#8c9bb5;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.ugai-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:ugaiDot 1.6s ease-in-out infinite;-webkit-animation:ugaiDot 1.6s ease-in-out infinite;vertical-align:middle;margin-right:4px}
+@keyframes ugaiDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+@-webkit-keyframes ugaiDot{0%,100%{opacity:1;-webkit-transform:scale(1);transform:scale(1)}50%{opacity:.4;-webkit-transform:scale(1.3);transform:scale(1.3)}}
+.ugai-call-head{width:28px;height:28px;flex-shrink:0;border-radius:8px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff!important;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;text-decoration:none!important;box-shadow:0 2px 10px rgba(34,197,94,.45);animation:ugaiCallPulse 2.2s ease-in-out infinite;-webkit-animation:ugaiCallPulse 2.2s ease-in-out infinite;padding:0}
+.ugai-call-head:hover{background:linear-gradient(135deg,#16a34a,#15803d);transform:scale(1.1);-webkit-transform:scale(1.1);box-shadow:0 4px 16px rgba(34,197,94,.7);animation:none;-webkit-animation:none}
+.ugai-call-head svg{width:15px;height:15px;display:block}
+@keyframes ugaiCallPulse{0%,100%{box-shadow:0 2px 10px rgba(34,197,94,.45),0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 2px 10px rgba(34,197,94,.45),0 0 0 10px rgba(34,197,94,0)}}
+@-webkit-keyframes ugaiCallPulse{0%,100%{box-shadow:0 2px 10px rgba(34,197,94,.45),0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 2px 10px rgba(34,197,94,.45),0 0 0 10px rgba(34,197,94,0)}}
+.ugai-voice-toggle{width:28px;height:28px;flex-shrink:0;border:none;border-radius:8px;background:rgba(255,255,255,.06);color:#cbd5e1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;padding:0;font-family:inherit}
+.ugai-voice-toggle:hover{background:rgba(243,159,0,.2);color:#ffcc66}
+.ugai-voice-toggle.is-on{background:rgba(243,159,0,.22);color:#ffcc66;border:1px solid rgba(243,159,0,.55)}
+.ugai-voice-toggle svg{width:15px;height:15px;display:block}
+.ugai-close{width:28px;height:28px;flex-shrink:0;border:none;border-radius:8px;background:rgba(255,255,255,.06);color:#cbd5e1;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;font-family:inherit}
+.ugai-close:hover{background:rgba(255,77,77,.2);color:#fff}
+.ugai-body{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(243,159,0,.35) transparent}
+.ugai-body::-webkit-scrollbar{width:6px}
+.ugai-body::-webkit-scrollbar-thumb{background:rgba(243,159,0,.35);border-radius:3px}
+.ugai-msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;word-wrap:break-word;overflow-wrap:anywhere;animation:ugaiMsg .3s ease;-webkit-animation:ugaiMsg .3s ease;flex-shrink:0}
+@keyframes ugaiMsg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes ugaiMsg{from{opacity:0;-webkit-transform:translateY(8px);transform:translateY(8px)}to{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}}
+.ugai-msg--bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-bottom-left-radius:4px;color:#e2e8f5;position:relative}
+.ugai-msg--bot:not(.ugai-typing){padding-right:44px}
+.ugai-msg--bot b{color:#ffcc66;font-weight:800}
+.ugai-msg--operator{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35)}
+.ugai-msg--user{align-self:flex-end;background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a;font-weight:600;border-bottom-right-radius:4px}
+.ugai-msg__tts{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(243,159,0,.18);color:#ffcc66;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s ease,transform .2s ease}
+.ugai-msg__tts:hover{background:rgba(243,159,0,.32);transform:scale(1.08);-webkit-transform:scale(1.08)}
+.ugai-msg__tts svg{width:15px;height:15px;display:block}
+.ugai-msg__tts.is-playing{background:#f39f00;color:#1a1a1a;animation:ugaiTtsPulse 1s ease-in-out infinite;-webkit-animation:ugaiTtsPulse 1s ease-in-out infinite}
+@keyframes ugaiTtsPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,159,0,.5)}50%{box-shadow:0 0 0 6px rgba(243,159,0,0)}}
+@-webkit-keyframes ugaiTtsPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,159,0,.5)}50%{box-shadow:0 0 0 6px rgba(243,159,0,0)}}
+.ugai-msg--user.ugai-msg--voice{display:flex;align-items:center;gap:8px;padding:9px 12px;min-width:185px;max-width:88%}
+.ugai-voice__play{width:34px;height:34px;border-radius:50%;border:none;background:rgba(26,26,26,.12);color:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;transition:background .2s ease,transform .2s ease}
+.ugai-voice__play:hover{background:rgba(26,26,26,.22);transform:scale(1.06);-webkit-transform:scale(1.06)}
+.ugai-voice__play svg{width:16px;height:16px;display:block}
+.ugai-voice__wave{flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.ugai-voice__bars{display:flex;align-items:center;gap:2px;height:22px;overflow:hidden}
+.ugai-voice__bar{width:3px;border-radius:2px;background:rgba(26,26,26,.55);flex-shrink:0;transition:height .2s ease}
+.ugai-msg--voice.ugai-voice--playing .ugai-voice__bar{animation-name:ugaiVoiceWave;-webkit-animation-name:ugaiVoiceWave;animation-iteration-count:infinite;-webkit-animation-iteration-count:infinite;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+@keyframes ugaiVoiceWave{0%,100%{height:6px}50%{height:20px}}
+@-webkit-keyframes ugaiVoiceWave{0%,100%{height:6px}50%{height:20px}}
+.ugai-voice__txt{font-size:11.5px;font-weight:700;color:#1a1a1a;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.ugai-voice__dur{font-size:11.5px;font-weight:800;color:#1a1a1a;opacity:.8;flex-shrink:0;display:inline-flex;align-items:center;gap:4px}
+.ugai-ticks{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:900;letter-spacing:-1.5px;vertical-align:middle;opacity:.65;line-height:1}
+.ugai-msg--user .ugai-ticks{color:#1a1a1a}
+.ugai-msg--user .ugai-ticks[data-status="delivered"]{opacity:.85}
+.ugai-msg--user .ugai-ticks[data-status="read"]{color:#15803d;opacity:1}
+.ugai-typing{display:flex;align-items:center;gap:5px;padding:14px 16px}
+.ugai-typing span{width:7px;height:7px;border-radius:50%;background:#f39f00;animation:ugaiTyping 1.2s ease-in-out infinite;-webkit-animation:ugaiTyping 1.2s ease-in-out infinite}
+.ugai-typing span:nth-child(2){animation-delay:.2s;-webkit-animation-delay:.2s}
+.ugai-typing span:nth-child(3){animation-delay:.4s;-webkit-animation-delay:.4s}
+@keyframes ugaiTyping{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+@-webkit-keyframes ugaiTyping{0%,60%,100%{-webkit-transform:translateY(0);transform:translateY(0);opacity:.4}30%{-webkit-transform:translateY(-5px);transform:translateY(-5px);opacity:1}}
+.ugai-btns{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:88%}
+.ugai-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a!important;font-size:13px;font-weight:800;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}
+.ugai-btn:hover{transform:translateY(-2px);-webkit-transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,159,0,.45)}
+.ugai-lead{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(243,159,0,.08);border:1px solid rgba(243,159,0,.35);align-self:flex-start;width:88%;animation:ugaiMsg .3s ease;-webkit-animation:ugaiMsg .3s ease;flex-shrink:0}
+.ugai-lead__t{font-size:12.5px;color:#ffcc66;font-weight:700;line-height:1.4}
+.ugai-lead__in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s ease}
+.ugai-lead__in:focus{border-color:#f39f00}
+.ugai-lead__in::placeholder{color:#7b8aa3}
+.ugai-lead__btn{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.ugai-lead__btn:hover:not(:disabled){transform:translateY(-2px);-webkit-transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,159,0,.45)}
+.ugai-lead__btn:disabled{opacity:.6;cursor:default}
+.ugai-lead__or{font-size:11.5px;color:#8c9bb5;text-align:center;margin-top:2px}
+.ugai-lead__call{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(243,159,0,.65);color:#ffcc66!important;font-size:13.5px;font-weight:800;text-decoration:none!important;transition:all .2s ease;text-align:center}
+.ugai-lead__call svg{width:16px!important;height:16px!important;flex-shrink:0;display:block}
+.ugai-lead__call:hover{background:rgba(243,159,0,.18);border-color:#f39f00;color:#fff!important}
+.ugai-lead__err{font-size:11.5px;color:#ff6b6b;min-height:0}
+.ugai-rec{position:absolute;left:12px;right:12px;bottom:112px;z-index:10;display:none;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(20,28,48,.97);border:1px solid rgba(243,159,0,.65);box-shadow:0 8px 24px rgba(0,0,0,.55);font-size:12px;color:#e8eefc;pointer-events:auto;animation:ugaiRecIn .2s ease;-webkit-animation:ugaiRecIn .2s ease;transition:background .15s ease,border-color .15s ease}
+.ugai-rec.is-visible{display:flex}
+@keyframes ugaiRecIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes ugaiRecIn{from{opacity:0;-webkit-transform:translateY(6px);transform:translateY(6px)}to{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}}
+.ugai-rec__ico{width:24px;height:24px;border-radius:50%;background:#2b2210;border:1.5px solid #d49400;color:#ffcc66;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;animation:ugaiRecPulse 1s ease-in-out infinite;-webkit-animation:ugaiRecPulse 1s ease-in-out infinite}
+.ugai-rec__ico svg{width:14px;height:14px;display:block}
+@keyframes ugaiRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,159,0,.45)}50%{box-shadow:0 0 0 6px rgba(243,159,0,0)}}
+@-webkit-keyframes ugaiRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,159,0,.45)}50%{box-shadow:0 0 0 6px rgba(243,159,0,0)}}
+.ugai-rec__label{font-weight:800;color:#ffcc66;flex-shrink:0;white-space:nowrap}
+.ugai-rec__text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+.ugai-rec__btn{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;padding:0;flex-shrink:0}
+.ugai-rec__btn--cancel{background:rgba(255,255,255,.12);color:#fff}
+.ugai-rec__btn--send{background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a}
+.ugai-form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);flex-shrink:0;align-items:center}
+.ugai-input-wrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.ugai-input-wrap input{width:100%;flex:1;min-width:0;padding:11px 16px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s ease}
+.ugai-input-wrap input:focus{border-color:#f39f00}
+.ugai-input-wrap input::placeholder{color:transparent}
+.ugai-input-ph{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);font-size:16px;color:#7b8aa3;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.ugai-input-ph.is-hidden{display:none!important}
+.ugai-action{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1.5px solid #d49400;background:#2b2210;color:#ffcc66;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease,border-color .2s ease;font-family:inherit;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.ugai-action:hover{transform:scale(1.06);-webkit-transform:scale(1.06)}
+.ugai-action svg{width:22px;height:22px;display:block}
+.ugai-action.is-empty{background:#2b2210;color:#ffcc66;border:1.5px solid #d49400}
+.ugai-action.is-empty:hover{background:#3a2d14;color:#ffe39e}
+.ugai-action.is-listening{background:rgba(255,77,77,.25);color:#fff;border:1.5px solid #ff4d4d;animation:ugaiMicPulse 1s ease-in-out infinite;-webkit-animation:ugaiMicPulse 1s ease-in-out infinite}
+@keyframes ugaiMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,77,.55)}50%{box-shadow:0 0 0 10px rgba(255,77,77,0)}}
+@-webkit-keyframes ugaiMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,77,.55)}50%{box-shadow:0 0 0 10px rgba(255,77,77,0)}}
+.ugai-action:not(.is-empty):not(.is-listening){background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a;border-color:transparent}
+.ugai-bottom-actions{display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.24);border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.ugai-b-act{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:10px 4px;border-radius:12px;font-size:11.5px;font-weight:800;font-family:inherit;text-decoration:none!important;cursor:pointer;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.ugai-b-act:active{transform:scale(.98);-webkit-transform:scale(.98)}
+.ugai-b-act--call{background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a!important;border:none;box-shadow:0 4px 14px rgba(243,159,0,.35)}
+.ugai-b-act--call:hover{transform:translateY(-2px);-webkit-transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,159,0,.55)}
+.ugai-b-act--lead{background:rgba(243,159,0,.12);color:#ffcc66!important;border:1.5px solid rgba(243,159,0,.65)}
+.ugai-b-act--lead:hover{background:rgba(243,159,0,.24);border-color:#f39f00;color:#fff!important;transform:translateY(-2px);-webkit-transform:translateY(-2px)}
+.ugai-b-act--mgr{background:rgba(74,222,128,.12);color:#4ade80!important;border:1.5px solid rgba(74,222,128,.55)}
+.ugai-b-act--mgr:hover{background:rgba(74,222,128,.22);border-color:#4ade80;color:#fff!important;transform:translateY(-2px);-webkit-transform:translateY(-2px)}
+.ugai-foot{text-align:center;font-size:10.5px;color:#5f6e88;padding:6px 10px 8px;border-top:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.ugai-quick{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%;animation:ugaiMsg .3s ease;-webkit-animation:ugaiMsg .3s ease;flex-shrink:0}
+.ugai-quick__btn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:18px;background:rgba(243,159,0,.12);border:1px solid rgba(243,159,0,.45);color:#ffcc66;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s ease;white-space:nowrap;line-height:1.3}
+.ugai-quick__btn:hover{background:rgba(243,159,0,.22);border-color:#f39f00;color:#fff;transform:translateY(-1px);-webkit-transform:translateY(-1px)}
+.ugai-status-form{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(243,159,0,.08);border:1px solid rgba(243,159,0,.35);align-self:flex-start;width:88%;animation:ugaiMsg .3s ease;-webkit-animation:ugaiMsg .3s ease;flex-shrink:0}
+.ugai-status__t{font-size:12.5px;color:#ffcc66;font-weight:700;line-height:1.4}
+.ugai-status__in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s ease}
+.ugai-status__in:focus{border-color:#f39f00}
+.ugai-status__in::placeholder{color:#7b8aa3}
+.ugai-status__btn{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#f39f00,#ffb020);color:#1a1a1a;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.ugai-status__btn:hover:not(:disabled){transform:translateY(-2px);-webkit-transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,159,0,.45)}
+.ugai-status__btn:disabled{opacity:.6;cursor:default}
+.ugai-status__err{font-size:11.5px;color:#ff6b6b;min-height:0}
+.ugai-analyzing{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(243,159,0,.1);border:1px solid rgba(243,159,0,.35);align-self:flex-start;max-width:88%;font-size:13px;color:#e2e8f5;animation:ugaiMsg .3s ease;-webkit-animation:ugaiMsg .3s ease;flex-shrink:0}
+.ugai-analyzing__spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(243,159,0,.25);border-top-color:#f39f00;animation:ugaiSpin .9s linear infinite;-webkit-animation:ugaiSpin .9s linear infinite;flex-shrink:0}
+@keyframes ugaiSpin{to{transform:rotate(360deg)}}
+@-webkit-keyframes ugaiSpin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+.ugai-analyzing__text{flex:1;min-width:0;line-height:1.35}
+
+@media (max-width:768px){
+#ugai-root{right:10px!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+.ugai-fab{width:80px;height:80px}
+.ugai-fab::before{width:60px;height:60px;margin:-30px 0 0 -30px}
+.ugai-fab-stage{width:78px;height:78px}
+.ugai-logo-frame{width:42px;height:42px;padding:2.5px}
+.ugai-ring-1{width:54px;height:54px;margin:-27px 0 0 -27px}
+.ugai-ring-2{width:64px;height:64px;margin:-32px 0 0 -32px}
+.ugai-ring-3{width:76px;height:76px;margin:-38px 0 0 -38px}
+.ugai-win{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100vw!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:none!important;opacity:0;visibility:hidden;transform:none!important;-webkit-transform:none!important;z-index:2147483647!important;pointer-events:none;transition:opacity .2s ease,visibility .2s ease;touch-action:auto!important;overscroll-behavior:contain}
+.ugai-win.is-open{opacity:1;visibility:visible;pointer-events:auto}
+#ugai-root.ugai-mobile-open .ugai-fab-wrap{display:none!important}
+.ugai-head{padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px!important;gap:8px;flex-shrink:0}
+.ugai-ava{width:30px;height:30px}
+.ugai-head__name{font-size:13.5px}
+.ugai-head__status{font-size:11px}
+.ugai-call-head{width:34px!important;height:34px!important;border-radius:9px!important}
+.ugai-call-head svg{width:17px!important;height:17px!important}
+.ugai-voice-toggle{width:32px!important;height:32px!important;border-radius:9px!important}
+.ugai-voice-toggle svg{width:16px;height:16px}
+.ugai-close{width:32px!important;height:32px!important;font-size:20px!important;border-radius:9px!important}
+.ugai-body{padding:12px 12px 10px;gap:10px;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+.ugai-msg{max-width:92%;font-size:14.5px;padding:12px 14px}
+.ugai-msg--bot:not(.ugai-typing){padding-right:46px}
+.ugai-msg--user.ugai-msg--voice{max-width:92%;min-width:175px;padding:8px 10px}
+.ugai-voice__play{width:32px;height:32px}
+.ugai-voice__bar{width:2.5px}
+.ugai-lead{width:100%;max-width:100%}
+.ugai-lead__call{padding:13px;font-size:14.5px}
+.ugai-form{padding:10px 12px!important;flex-shrink:0;gap:6px}
+.ugai-input-wrap input{font-size:16px;padding:10px 12px}
+.ugai-input-ph{font-size:14px;left:12px;right:12px}
+.ugai-action{width:42px;height:42px}
+.ugai-action svg{width:20px;height:20px}
+.ugai-bottom-actions{padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))!important}
+.ugai-b-act{padding:10px 4px;font-size:11px;border-radius:11px}
+.ugai-rec{bottom:calc(122px + env(safe-area-inset-bottom,0px));font-size:11.5px;padding:7px 8px;gap:6px}
+.ugai-foot{display:none}
+.ugai-quick__btn{padding:10px 14px;font-size:13px}
+.ugai-status-form{width:100%;max-width:100%}
+}
+</style>
+
+<script data-no-minify="1">
+(function(){
+'use strict';
+var ALLOWED_HOSTS=['югинновация.рф','www.югинновация.рф','xn--80adcuc1aai8esdua.xn--p1ai','localhost','127.0.0.1'];
+function ugaiNormalizeHost(h){try{return new URL('http://'+h).hostname.toLowerCase()}catch(e){return String(h||'').toLowerCase()}}
+(function(){
+  var c=ugaiNormalizeHost(location.hostname),ok=false;
+  for(var i=0;i<ALLOWED_HOSTS.length;i++){
+    var a=ugaiNormalizeHost(ALLOWED_HOSTS[i]);
+    if(c===a||c.slice(-(a.length+1))==='.'+a){ok=true;break}
+  }
+  if(!ok)throw new Error('UGAI: domain not allowed');
+})();
+var oldRoot=document.getElementById('ugai-root');if(oldRoot)oldRoot.remove();
+document.documentElement.style.overflow='';if(document.body)document.body.style.overflow='';
+
+var ESC_MAP={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ESC_MAP[c]})}
+
+var BOT_NAME='Юг AI ассистент';
+function replaceLegacyBotLabels(scope){
+  try{
+    var rootEl = scope || document.body;
+    if(!rootEl) return false;
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var node, changed=0;
+    while((node = walker.nextNode())){
+      var val = node.nodeValue;
+      if(!val) continue;
+      if(/ИИ[\s\-]*робот/i.test(val) || /Работает\s*[—\-–]\s*ИИ/i.test(val) || /ИИ[\s\-]*помощник/i.test(val)){
+        var nv = val
+          .replace(/ИИ[\s\-]*робот\s*ЮГИнновация/gi, BOT_NAME)
+          .replace(/ИИ[\s\-]*помощник\s*·?\s*ЮГИнновация/gi, BOT_NAME)
+          .replace(/ИИ[\s\-]*робот/gi, BOT_NAME)
+          .replace(/ИИ[\s\-]*помощник/gi, BOT_NAME);
+        if(nv !== val){ node.nodeValue = nv; changed++; }
+      }
+    }
+    return changed>0;
+  }catch(e){ return false; }
+}
+function scheduleLegacyLabelFix(){
+  replaceLegacyBotLabels(document.body);
+  var slot = document.getElementById('mobAiSlot');
+  if(slot && slot.parentElement){
+    replaceLegacyBotLabels(slot.parentElement);
+    replaceLegacyBotLabels(slot.parentElement.parentElement);
+  }
+}
+
+function mountUGAI(){
+if(!document.body){document.addEventListener('DOMContentLoaded',mountUGAI);return}
+var CFG={
+company:'ЮГИнновация',
+phoneHref:'tel:+79180479797',
+phoneText:'+7 (918) 047-97-97',
+max:'https://max.ru/u/f9LHodD0cOKDJbupHE78ILKriLKWo5heSBba_NnTBWfx8NXODkkBeEKIfKo',
+email:'juginnovatsija@yandex.ru',
+logoUrl:'https://xn--80adcuc1aai8esdua.xn--p1ai/wp-content/uploads/2020/08/logo.jpg',
+ajaxBase:(location.origin||'')+'/wp-admin/admin-ajax.php',
+ajaxLead:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_lead',
+ajaxAsk:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_ask',
+ajaxStatus:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_status',
+ajaxChatStart:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_chat_start',
+ajaxChatUpload:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_chat_upload',
+ajaxChatSend:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_chat_send',
+ajaxChatPoll:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_chat_poll',
+ajaxVoiceRecognize:(location.origin||'')+'/wp-admin/admin-ajax.php?action=ugai_voice_recognize'
+};
+var PLACEHOLDER='Введите вопрос или нажмите микрофон для записи';
+var HIST_KEY='ugai_chat_history_v1';
+var HIST_TTL_MS=7*24*60*60*1000;
+var HIST_MAX=50;
+
+var MIC_SVG='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="11.5" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+var MIC_INLINE_HTML='<span class="ugai-mic-inline" aria-hidden="true">'+MIC_SVG+'</span>';
+var SPEAKER_ON_SVG='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var SPEAKER_OFF_SVG='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var SPEAKER_SMALL_SVG='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var PHONE_SVG='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+var fabLogoHTML=
+'<span class="ugai-fab-stage" aria-hidden="true">'+
+  '<span class="ugai-ring ugai-ring-1"></span>'+
+  '<span class="ugai-ring ugai-ring-2"></span>'+
+  '<span class="ugai-ring ugai-ring-3"></span>'+
+  '<span class="ugai-logo-frame">'+
+    '<img class="ugai-logo-img" src="'+CFG.logoUrl+'" alt="Юг AI ассистент">'+
+  '</span>'+
+'</span>';
+var avaLogoHTML='<img src="'+CFG.logoUrl+'" alt="Юг AI ассистент">';
+
+var KB=[
+{id:'what_tachograph',k:['что такое тахограф','что за тахограф','зачем нужен тахограф','для чего нужен тахограф','для чего тахограф','объясни про тахограф','расскажи про тахограф','что такое тахографы'],a:'**Тахограф** — прибор для контроля скорости, пробега и режима труда и отдыха водителя.\n\nОн обязателен для грузовиков (N2, N3), автобусов (M2, M3) и машин с опасными грузами (ADR).\n\nУстановка тахографа с блоком СКЗИ **под ключ — 52 000 ₽**, срок ~3 часа, возможен выезд мастера.'},
+{id:'greet',k:['привет','здравств','добрый день','добрый вечер','доброе утро','доброго','хай','здорово','здрасте','здрасьте','приветствую','здравствуй'],a:'Здравствуйте! 👋 Я Юг AI ассистент компании «ЮГИнновация».\n\nЗадайте вопрос текстом или голосом — нажмите 🎤 в поле ввода. Также можете нажать «Оставить заявку», «Связаться с менеджером» или «Позвонить».'},
+{id:'price',k:['сколько стоит','цена','стоимость','прайс','почем','сколько будет','цену','сколько выходит','сколько денег','сколько по деньгам','какая цена','какая стоимость','прайс лист','расценки','тариф','сколько обойдется','сколько возьмете'],a:'Установка тахографа с блоком СКЗИ **под ключ — 52 000 ₽**.\n\nВходит: тахограф с СКЗИ (Штрих М или АТОЛ Drive X), монтаж, калибровка, полный пакет документов, гарантия 24 месяца.\n\nДругие услуги:\n• Калибровка — **5 000 ₽**\n• Поверка — **5 000 ₽**\n• Замена блока СКЗИ — **30 000 ₽**\n• Карта водителя — **3 000 ₽**\n• ГЛОНАСС/GPS — **8 000 ₽**'},
+{id:'install',k:['установка тахографа','установить тахограф','поставить тахограф','монтаж тахографа','установку тахографа','нужен тахограф','хочу установить тахограф','установите тахограф','поставьте тахограф','установка под ключ','что входит в установку','из чего состоит установка'],a:'Установка тахографа с блоком СКЗИ **под ключ — 52 000 ₽**.\n\nЧто входит:\n• тахограф с СКЗИ (Штрих М или АТОЛ Drive X)\n• монтаж и подключение\n• калибровка\n• активация блока СКЗИ\n• пломбировка\n• полный пакет документов\n• гарантия 24 месяца\n\nСрок — около 3 часов. Возможен выезд мастера по Краснодару и краю в день обращения.'},
+{id:'install_truck',k:['установка на грузовик','тахограф на грузовик','тахограф на грузовой','грузовой автомобиль тахограф','установить на камаз','установить на газель','установить на фуру','тахограф для грузовика'],a:'На грузовые автомобили устанавливаем тахограф с СКЗИ **под ключ — 52 000 ₽**.\n\nРаботаем с КАМАЗ, ГАЗ (Газель/Next), УРАЛ, МАЗ, DAF, Scania, Volvo, MAN, Mercedes-Benz, Iveco, Isuzu, HINO, Foton, FAW, Shacman, HOWO и другими марками.\n\nСрок — около 3 часов. Возможен выезд мастера.'},
+{id:'install_bus',k:['установка на автобус','тахограф на автобус','автобус тахограф','установить на пазик','установить на лиаз','тахограф для автобуса'],a:'На автобусы устанавливаем тахограф с СКЗИ **под ключ — 52 000 ₽**.\n\nРаботаем с ПАЗ, ЛиАЗ, ГолАЗ, НефАЗ, КАВЗ, Yutong, King Long, Higer, Setra, Neoplan, Ford Transit и другими.\n\nСрок — около 3 часов.'},
+{id:'install_special',k:['установка на спецтехнику','тахограф на спецтехнику','спецтехника тахограф','установить на трактор','установить на экскаватор','установить на погрузчик','тахограф для спецтехники'],a:'На спецтехнику устанавливаем тахограф с СКЗИ **под ключ — 52 000 ₽**.\n\nРаботаем с МТЗ, JCB, CAT, Komatsu, Hitachi, Liebherr, XCMG, Shantui, Volvo CE, Hyundai CE, Bobcat и другими.'},
+{id:'install_car',k:['установка на легковой','тахограф на легковой','тахограф на легковую','установить на легковушку','тахограф на авто','тахограф на машину'],a:'На легковые автомобили тахограф ставим при необходимости (например, для перевозки опасных грузов или по требованию заказчика).\n\nСтоимость под ключ — **52 000 ₽**. Срок — около 3 часов.'},
+{id:'danger',k:['опасные грузы','опасный груз','adr','адр','опасных грузов','перевозка опасных','опасный'],a:'⚠️ Для перевозки опасных грузов устанавливаем тахограф с СКЗИ и блоком для опасных грузов (ADR).\n\nСрок монтажа — около 5 часов, стоимость **52 000 ₽** под ключ.'},
+{id:'time',k:['сколько времени','сколько по времени','как долго','срок','сроки','быстро','за сколько','длительность','сколько часов','сколько по времени занимает'],a:'Средняя установка занимает **3 часа** (для опасных грузов — около 5 часов).\n\nВозможен выезд мастера в день обращения по Краснодару и Краснодарскому краю. Привозить машину в сервис не нужно.'},
+{id:'vyezd',k:['выезд','выезжаете','приехать','на месте','куда приезжать','выезд мастера','день в день','выезд по краю','выезд в край','приедете','приезжаете'],a:'🚗 Да, работаем с выездом.\n\nМастер приезжает по Краснодару и Краснодарскому краю, возможен выезд день в день. Привозить машину в сервис не нужно.'},
+{id:'models',k:['какие тахографы','какие модели','модель','что ставите','какое оборудование','какие тахографы ставите','какие модели тахографов','что за тахограф'],a:'Мы устанавливаем сертифицированные тахографы с блоком СКЗИ:\n\n• **Штрих М** (СКЗИ НКМ-1)\n• **АТОЛ Drive X**\n\nОбе модели в реестре Росавтотранс и соответствуют требованиям Минтранса РФ. Стоимость под ключ — 52 000 ₽.'},
+{id:'model_shtrih',k:['штрих','штрих м','штрих-м','shtrih','шрих'],a:'**Штрих М** — сертифицированный тахограф с блоком СКЗИ НКМ-1.\n\n• В реестре Росавтотранс\n• Соответствует требованиям Минтранса\n• Устанавливается на все типы ТС\n• Гарантия производителя\n\nСтоимость под ключ — 52 000 ₽.'},
+{id:'model_atol',k:['атол','атол драйв','drive x','драйв икс','аtoll','atol'],a:'**АТОЛ Drive X** — сертифицированный тахограф с блоком СКЗИ.\n\n• В реестре Росавтотранс\n• Соответствует требованиям Минтранса\n• Устанавливается на все типы ТС\n• Гарантия производителя\n\nСтоимость под ключ — 52 000 ₽.'},
+{id:'model_other',k:['меркурий','тца','касби','другие модели','есть ли другие','можно другую модель','какие еще','какие ещё'],a:'Основные модели, которые мы ставим — **Штрих М** и **АТОЛ Drive X**. Обе сертифицированы и в реестре Росавтотранс.\n\nЕсли нужна конкретная модель — уточните у менеджера: +7 (918) 047-97-97.'},
+{id:'sert',k:['сертификат','сертификация','сертифицирован','соответствует','требования минтранса','минтранс','гост','стандарт'],a:'Все устанавливаемые тахографы **сертифицированы** и соответствуют требованиям Минтранса РФ.\n\n• Штрих М — в реестре Росавтотранс\n• АТОЛ Drive X — в реестре Росавтотранс\n• Блоки СКЗИ — сертифицированы ФСБ\n\nПосле установки выдаём полный пакет документов.'},
+{id:'reg',k:['реестр','росавтотранс','в реестре','номер в реестре','рф 1317','1317'],a:'Компания «ЮГИнновация» включена в **реестр Росавтотранс (РФ 1317)** — это официальный реестр установочных центров тахографов.\n\nРаботаем с 2020 года, более 15 000 установок.'},
+{id:'calib',k:['калибровк','тарировк','настройка тахограф','калибровка тахографа','нужна калибровка','сделать калибровку','провести калибровку','калибровать'],a:'📐 **Калибровка тахографа — 5 000 ₽.**\n\nКогда нужна калибровка:\n• не реже одного раза в 3 года\n• после замены шин\n• после ремонта трансмиссии\n• после замены блока СКЗИ\n• при изменении параметров автомобиля\n\nРаботаем с выездом, оформляем полный пакет документов.'},
+{id:'calib_when',k:['когда нужна калибровка','как часто калибровка','периодичность калибровки','через сколько калибровка','когда делать калибровку','как часто делать калибровку','через сколько делать калибровку'],a:'Калибровку тахографа проводят:\n\n• **не реже одного раза в 3 года**\n• после замены шин\n• после ремонта трансмиссии\n• после замены блока СКЗИ\n• при изменении параметров автомобиля (размер шин, передаточное число и т.д.)\n\nЕсли не уверены, когда последняя калибровка — позвоните: +7 (918) 047-97-97.'},
+{id:'calib_docs',k:['документы после калибровки','что выдают после калибровки','калибровочный лист','карточка калибровки','свидетельство калибровки','документ о калибровке'],a:'После калибровки выдаём:\n\n• калибровочный лист (карточка калибровки)\n• свидетельство о поверке\n• акт выполненных работ\n• договор\n\nВсе документы — официальные, принимаются ГИБДД и Ространснадзором.'},
+{id:'verify',k:['поверка тахографа','поверку тахографа','поверка','поверку','провести поверку','сделать поверку','поверка прибора'],a:'📋 **Поверка тахографа — 5 000 ₽.**\n\nПроводится для подтверждения соответствия прибора требованиям. Оформляем свидетельство о поверке.\n\nПериодичность — по регламенту производителя (обычно раз в 3 года, но уточняйте по модели).'},
+{id:'verify_period',k:['периодичность поверки','как часто поверка','через сколько поверка','когда поверка','срок поверки'],a:'Периодичность поверки тахографа зависит от модели и регламента производителя. Обычно — **раз в 3 года**, но уточняйте по конкретной модели.\n\nПозвоните: +7 (918) 047-97-97 — подскажем точно.'},
+{id:'skzi',k:['замена блока','замену блока','заменить блок','замены блока','замена скзи','замену скзи','замены скзи','блок скзи','блока скзи','блоком скзи','криптограф','нкм','скзи','замена блока скзи','поменять блок','поменять скзи'],a:'🔐 **Замена блока СКЗИ — 30 000 ₽.**\n\nЧто входит:\n• новый блок СКЗИ (НКМ-1)\n• демонтаж старого\n• установка и активация нового\n• пломбировка узлов\n• калибровка (при необходимости)\n• документы\n\nКогда нужна замена:\n• блок вышел из строя\n• закончился срок службы\n• истёк срок действия СКЗИ\n• после ремонта тахографа\n\nСрок — около 2 часов.'},
+{id:'skzi_what',k:['что такое скзи','что такое блок скзи','зачем нужен скзи','зачем блок скзи','назначение скзи','скзи это'],a:'**СКЗИ** — средство криптографической защиты информации.\n\nБлок СКЗИ в тахографе:\n• защищает данные от подделки\n• шифрует информацию о режиме труда и отдыха\n• обеспечивает юридическую значимость данных\n• обязателен для тахографов по требованию Минтранса\n\nБез блока СКЗИ тахограф не соответствует требованиям.'},
+{id:'skzi_when',k:['когда менять блок скзи','когда менять скзи','когда нужна замена скзи','когда нужна замена блока','пора менять скзи','нужно ли менять скзи'],a:'Замена блока СКЗИ нужна, если:\n\n• блок вышел из строя\n• закончился срок службы блока\n• истёк срок действия СКЗИ\n• тахограф выдаёт ошибку по СКЗИ\n• после ремонта тахографа\n• при замене тахографа\n\nСтоимость замены — **30 000 ₽**.'},
+{id:'skzi_life',k:['срок службы скзи','срок службы блока скзи','сколько служит скзи','сколько служит блок скзи','срок годности скзи','срок действия скзи','через сколько менять скзи'],a:'Срок службы блока СКЗИ зависит от модели и условий эксплуатации.\n\nОбычно — **несколько лет**, точный срок указан в паспорте блока. По истечении срока блок подлежит замене.\n\nЕсли не уверены в сроке — позвоните: +7 (918) 047-97-97, подскажем по вашей модели.'},
+{id:'skzi_signs',k:['признаки неисправности скзи','не работает скзи','ошибка скзи','ошибка блока скзи','тахограф пишет ошибку','неисправность скзи','сломался блок скзи','блок скзи не работает'],a:'Признаки неисправности блока СКЗИ:\n\n• тахограф выдаёт ошибку по СКЗИ\n• данные не записываются\n• тахограф не активируется\n• сообщение о неисправности криптоблока\n• невозможность считать данные\n\nПри таких ошибках нужна диагностика и, как правило, замена блока СКЗИ — **30 000 ₽**.\n\nПозвоните: +7 (918) 047-97-97.'},
+{id:'card',k:['карта водителя','карту водителя','карточка водителя','водительская карта','карта для тахографа','карты водителя','карте водителя','карту для тахографа','карта тахографа'],a:'💳 **Карта водителя — 3 000 ₽.**\n\nСрок изготовления — **3–5 рабочих дней**.\n\nБез карты водителя эксплуатация тахографа с СКЗИ невозможна. Оформляем для ЮЛ и ФЛ, а также для ИП.\n\nЧто нужно:\n• паспорт\n• фото (если требуется)\n• заявление'},
+{id:'card_when',k:['зачем нужна карта водителя','зачем карта водителя','нужна ли карта водителя','для чего карта водителя','обязательна ли карта'],a:'Карта водителя нужна для:\n\n• записи данных о режиме труда и отдыха\n• идентификации водителя в тахографе\n• соблюдения требований Минтранса\n• прохождения проверок ГИБДД и Ространснадзора\n\nБез карты водителя эксплуатация тахографа с СКЗИ **запрещена**.'},
+{id:'card_replace',k:['замена карты водителя','заменить карту','поменять карту водителя','перевыпуск карты','продлить карту','продление карты'],a:'Замена/продление карты водителя — **3 000 ₽**.\n\nСрок изготовления — 3–5 рабочих дней. Оформляем для ЮЛ и ФЛ.\n\nНужны: паспорт, заявление, фото (если требуется).'},
+{id:'card_lost',k:['утеря карты','потерял карту','утеряна карта водителя','потеря карты водителя','восстановить карту','восстановление карты'],a:'При утере карты водителя оформляем новую — **3 000 ₽**.\n\nСрок изготовления — 3–5 рабочих дней. Оформляем для ЮЛ и ФЛ.\n\nПозвоните: +7 (918) 047-97-97 — подскажем, какие документы нужны.'},
+{id:'card_term',k:['срок действия карты','сколько действует карта','срок карты водителя','на сколько карта','годность карты'],a:'Срок действия карты водителя — по регламенту (обычно несколько лет). Точный срок указывается на самой карте и в документах.\n\nЕсли срок истёк — нужна замена: **3 000 ₽**, срок изготовления 3–5 рабочих дней.'},
+{id:'card_docs',k:['документы для карты водителя','что нужно для карты','какие документы для карты водителя','оформление карты водителя','как получить карту водителя'],a:'Для оформления карты водителя нужны:\n\n• паспорт\n• заявление (заполняется на месте)\n• фото (если требуется)\n• для ЮЛ — реквизиты организации\n\nОформляем для ЮЛ, ИП и ФЛ. Стоимость — **3 000 ₽**, срок изготовления — 3–5 рабочих дней.'},
+{id:'glonass',k:['глонасс','glonass','gps','жпс','мониторинг','трекер','ространснадзор','система глонасс','установка глонасс','глонасс gps'],a:'🛰️ **Установка ГЛОНАСС/GPS — 8 000 ₽.**\n\nНужна для:\n• мониторинга транспорта\n• выполнения требований Ространснадзора\n• контроля маршрутов и расхода топлива\n• безопасности\n\nРаботаем с ЮЛ, ИП и ФЛ. Срок установки — около 1–2 часов.'},
+{id:'glonass_what',k:['что такое глонасс','что такое глонасс gps','назначение глонасс','глонасс это'],a:'**ГЛОНАСС/GPS** — система спутникового мониторинга транспорта.\n\nПозволяет:\n• отслеживать местоположение\n• контролировать маршруты\n• следить за расходом топлива\n• выполнять требования Ространснадзора\n\nУстановка — **8 000 ₽**.'},
+{id:'glonass_why',k:['зачем нужен глонасс','зачем глонасс','для чего глонасс','нужен ли глонасс','обязателен ли глонасс'],a:'ГЛОНАСС нужен для:\n\n• выполнения требований Ространснадзора (для определённых категорий ТС)\n• мониторинга транспорта\n• контроля маршрутов и расхода топлива\n• повышения безопасности перевозок\n\nУстановка — **8 000 ₽**.'},
+{id:'glonass_vs_gps',k:['отличие глонасс от gps','разница глонасс gps','чем отличается глонасс','глонасс или gps','что лучше глонасс'],a:'**ГЛОНАСС** — российская спутниковая система, **GPS** — американская.\n\nДля выполнения требований Ространснадзора в РФ используется **ГЛОНАСС**. Современные трекеры обычно поддерживают обе системы (ГЛОНАСС/GPS).\n\nУстановка — **8 000 ₽**.'},
+{id:'fine',k:['штраф','штрафы','штрафа','штрафу','наказание','коап','грозит','проверка','гибдд','дпс','оштрафуют','сколько штраф','какой штраф','санкции','ответственность','статья 11.23','11.23'],a:'За нарушения, связанные с тахографом, штрафы предусмотрены **ст. 11.23 КоАП РФ**.\n\n**Выпуск на линию без тахографа или с нарушением:**\n• водитель — 3 000–5 000 ₽\n• должностное лицо — 7 000–10 000 ₽\n• ИП — 15 000–25 000 ₽\n• юридическое лицо — 25 000–50 000 ₽\n\n**Нарушение режима труда и отдыха (РТО):**\n• водитель — 1 500–2 000 ₽\n• должностное лицо — 7 000–10 000 ₽\n• ИП — 15 000–25 000 ₽\n• юридическое лицо — 25 000–50 000 ₽\n\n**Блокировка тахографа или вмешательство в его работу** — штраф для водителя 3 000–5 000 ₽.'},
+{id:'fine_block',k:['штраф за блокировку','блокировка тахографа штраф','вмешательство в тахограф','штраф за вмешательство','скрутить пробег штраф','мотолог','шайба'],a:'За блокировку тахографа или вмешательство в его работу — штраф для водителя **3 000–5 000 ₽** (ст. 11.23 КоАП РФ).\n\nТакже возможны дополнительные проверки и последствия для перевозчика.\n\nЛучше установить и обслуживать тахограф официально.'},
+{id:'rto',k:['режим труда','рто','отдых','время управления','переработка','график водителя','нормы времени','режим отдыха','режим труда и отдыха','нормы рто'],a:'Режим труда и отдыха (РТО) водителя контролируется тахографом.\n\nОсновные нормы:\n• управление — не более **9 часов в сутки** (до 10 часов дважды в неделю)\n• перерыв — не менее **45 минут** после 4,5 часов управления\n• ежедневный отдых — не менее **11 часов**\n\nЗа нарушение РТО — штраф по ст. 11.23 КоАП РФ.'},
+{id:'law_who',k:['кому нужен тахограф','каким категориям','какие тс должны','какие машины должны','обязателен ли тахограф','для кого обязателен тахограф','кто должен ставить тахограф'],a:'Тахограф с СКЗИ обязателен для:\n\n• грузовых автомобилей (категория N2, N3)\n• автобусов (категория M2, M3)\n• транспортных средств для перевозки опасных грузов\n• некоторых других категорий по требованиям Минтранса\n\nДля легковых автомобилей — в отдельных случаях (например, опасные грузы).\n\nЕсли не уверены, относится ли требование к вашему ТС — позвоните: +7 (918) 047-97-97.'},
+{id:'law_when',k:['сроки установки по закону','когда обязателен тахограф','до какого числа','с какого числа','требования по тахографам','закон о тахографах','постановление'],a:'Требования по оснащению тахографами установлены приказами Минтранса РФ.\n\nСроки зависят от категории ТС и типа перевозок. Для большинства грузовиков и автобусов требования действуют уже сейчас.\n\nЕсли не уверены, относится ли требование к вашему ТС — позвоните: +7 (918) 047-97-97.'},
+{id:'law_except',k:['исключения','кому не нужен тахограф','когда не нужен тахограф','без тахографа можно','не требуется тахограф'],a:'Тахограф не требуется в отдельных случаях:\n\n• для некоторых категорий ТС (по требованиям Минтранса)\n• для личного пользования (в ряде случаев)\n• для отдельных видов деятельности\n\nТочный перечень исключений зависит от категории ТС и деятельности. Позвоните — подскажем: +7 (918) 047-97-97.'},
+{id:'docs',k:['документы','какие документы','что выдаете','свидетельство','паспорт тахографа','договор','акт','какие документы выдаются','что получаю после установки','документы после установки'],a:'📄 После установки выдаём:\n\n• свидетельство о поверке\n• паспорт тахографа\n• договор\n• гарантийный талон\n• акт выполненных работ\n• калибровочный лист\n\nТакже оформляем карту водителя.'},
+{id:'docs_svid',k:['свидетельство о поверке','свидетельство поверки','получить свидетельство','выдаете свидетельство'],a:'Да, после установки и поверки выдаём **свидетельство о поверке** — официальный документ, подтверждающий соответствие тахографа требованиям.\n\nТакже выдаём паспорт тахографа, договор, гарантийный талон и акт выполненных работ.'},
+{id:'docs_passport',k:['паспорт тахографа','паспорт на тахограф','техпаспорт','документы на оборудование'],a:'Да, выдаём **паспорт тахографа** — документ на оборудование.\n\nВместе с ним — свидетельство о поверке, договор, гарантийный талон и акт выполненных работ.'},
+{id:'docs_contract',k:['договор','официальный договор','заключить договор','договор на установку'],a:'Работаем по **официальному договору** с юридическими и физическими лицами.\n\nДоговор оформляется до начала работ. Все документы выдаются после завершения установки.'},
+{id:'pay',k:['оплата','оплатить','безнал','предоплата','наличные','юрлицо','физическое лицо','ип','рассрочка','как оплатить','способы оплаты','безналичная оплата'],a:'💳 Работаем с юридическими и физическими лицами, а также с ИП.\n\n• Официальный договор\n• Безналичная оплата для ЮЛ и ИП\n• Наличные для ФЛ\n• **Без предоплаты** — оплата после выполнения работ\n\nВозможна рассрочка — уточните у менеджера: +7 (918) 047-97-97.'},
+{id:'pay_beznal',k:['безнал','безналичный','оплата по счету','счет на оплату','перечислить','банковский перевод'],a:'Да, работаем с **безналичной оплатой** для ЮЛ и ИП.\n\nВыставляем счёт, заключаем договор. Оплата после выполнения работ. Все закрывающие документы предоставляем.'},
+{id:'pay_predoplata',k:['предоплата','нужна ли предоплата','аванс','платить вперед','платить вперёд'],a:'**Без предоплаты.** Оплата производится после выполнения работ.\n\nДля ЮЛ и ИП — по безналу, для ФЛ — наличными или картой.'},
+{id:'who',k:['о компании','кто вы','сколько лет','опыт','о вас','давно работаете','расскажите о компании','что за компания'],a:'Компания «ЮГИнновация» — официальный установочный центр тахографов с СКЗИ, систем ГЛОНАСС/GPS и оформления карт водителя в Краснодаре.\n\n• Работаем с 2020 года\n• Более 15 000 установок\n• Лицензия ФСБ\n• Реестр Росавтотранс (РФ 1317)\n• Гарантия 24 месяца'},
+{id:'company_license',k:['лицензия','фсб','лицензия фсб','есть ли лицензия','разрешение','официально','сертификат фсб'],a:'🛡️ У нас есть **лицензия ФСБ** на работу со СКЗИ.\n\nКомпания в реестре Росавтотранс (РФ 1317), работаем с 2020 года, установили более 15 000 тахографов по Краснодарскому краю.'},
+{id:'phone',k:['телефон','номер','позвонить','контакт','связаться','как позвонить','почта','email','мейл','электронная почта','номер телефона','как связаться'],a:'📞 **+7 (918) 047-97-97** — звоните, ответит живой специалист.\n\n📧 Почта: **juginnovatsija@yandex.ru**\n💬 MAX: нажмите кнопку ниже, чтобы написать в мессенджере.\n\n🎤 Совет: нажмите микрофон — запишу и распознаю ваш вопрос прямо в этом чате!',buttons:[{label:'📞 Позвонить',href:CFG.phoneHref},{label:'💬 Написать в MAX',href:CFG.max},{label:'📧 Написать на почту',href:'mailto:'+CFG.email}]},
+{id:'address',k:['адрес','где находитесь','где вы','как добраться','офис','местоположение','куда приехать','где находится','ваш адрес'],a:'📍 г. Краснодар, посёлок Дружелюбный, улица Железнодорожная, д. 1Б.\n\nТакже работает выезд мастера по Краснодару и Краснодарскому краю — привозить автомобиль не обязательно.'},
+{id:'hours',k:['часы работы','режим работы','во сколько работаете','график','работаете ли','когда работаете','выходные','время работы','до скольки работаете'],a:'🕘 Работаем **Пн–Пт с 09:00 до 18:00**.\n\nВ рабочее время мы всегда на связи. Выезд мастера возможен в день обращения.'},
+{id:'warranty',k:['гарантия','гарантию','гарантийный','сколько гарантии','какая гарантия','гарантийный срок','гарантия на установку'],a:'Гарантия на монтаж — **24 месяца**.\n\nНа оборудование действует заводская гарантия производителя. После установки выдаём гарантийный талон.'},
+{id:'tech_errors',k:['ошибка тахографа','ошибки тахографа','тахограф выдает ошибку','тахограф пишет ошибку','не работает тахограф','сломался тахограф','неисправность тахографа','тахограф глючит'],a:'При ошибках тахографа возможны разные причины:\n\n• неисправность блока СКЗИ\n• сбой калибровки\n• проблемы с картой водителя\n• неисправность самого прибора\n• проблемы с подключением\n\nРекомендуем диагностику. Позвоните: +7 (918) 047-97-97 — подскажем, что делать.'},
+{id:'tech_repair',k:['ремонт тахографа','ремонт','починить тахограф','восстановить тахограф','ремонт блока','ремонт скзи'],a:'Проводим диагностику и ремонт тахографов.\n\nЕсли ремонт невозможен — замена блока СКЗИ (30 000 ₽) или замена тахографа.\n\nПозвоните: +7 (918) 047-97-97 — обсудим вашу ситуацию.'},
+{id:'tech_service',k:['обслуживание тахографа','обслуживание','техобслуживание','то тахографа','сервис тахографа'],a:'Обслуживание тахографа включает:\n\n• калибровку (раз в 3 года или после ремонта)\n• поверку\n• проверку блока СКЗИ\n• диагностику\n\nПозвоните: +7 (918) 047-97-97 — подберём удобное время.'},
+{id:'tech_remove',k:['снятие тахографа','снять тахограф','демонтаж тахографа','убрать тахограф'],a:'Демонтаж тахографа возможен. Стоимость и необходимость уточняйте у менеджера: +7 (918) 047-97-97.\n\nОбычно демонтаж требуется при замене оборудования или продаже ТС.'},
+{id:'tech_reinstall',k:['переустановка тахографа','переставить тахограф','перенос тахографа','переустановить'],a:'Переустановка тахографа (например, на другой автомобиль) возможна. Стоимость зависит от объёма работ.\n\nПозвоните: +7 (918) 047-97-97 — рассчитаем.'},
+{id:'tech_sale',k:['при продаже авто','продажа автомобиля тахограф','снятие при продаже','тахограф при продаже'],a:'При продаже автомобиля тахограф обычно остаётся на ТС. Если нужно снять — возможен демонтаж.\n\nПозвоните: +7 (918) 047-97-97 — подскажем, как лучше.'},
+{id:'tech_new_car',k:['на новый автомобиль','новый автомобиль тахограф','только купил авто','установить на новую машину'],a:'На новый автомобиль устанавливаем тахограф с СКЗИ **под ключ — 52 000 ₽**.\n\nСрок — около 3 часов. Возможен выезд мастера.'},
+{id:'tech_not_reading',k:['не читает карту','тахограф не видит карту','карта не работает','ошибка карты','не распознает карту'],a:'Если тахограф не читает карту водителя:\n\n• проверьте, вставлена ли карта правильно\n• проверьте срок действия карты\n• проверьте, не повреждена ли карта\n• возможно, неисправность считывателя\n\nПозвоните: +7 (918) 047-97-97 — поможем разобраться.'},
+{id:'tech_no_card',k:['нет карты водителя','без карты','езжу без карты','можно без карты'],a:'Без карты водителя эксплуатация тахографа с СКЗИ **запрещена**. Это нарушение, за которое предусмотрен штраф.\n\nОформляем карту водителя — 3 000 ₽, срок изготовления 3–5 рабочих дней.'},
+{id:'tech_overdue',k:['просрочена поверка','просрочена калибровка','истекла поверка','истек срок поверки','не проходил поверку'],a:'Если просрочена поверка или калибровка — это нарушение, за которое предусмотрен штраф.\n\nПроведём поверку/калибровку — **5 000 ₽**. Возможен выезд мастера.\n\nПозвоните: +7 (918) 047-97-97.'},
+{id:'tech_other_region',k:['с другого региона','из другого города','приехал из другого','иногородний','не краснодар'],a:'Работаем с клиентами из других регионов. Если вы приехали из другого города — позвоните: +7 (918) 047-97-97, подберём удобное время.\n\nВозможен выезд мастера по Краснодарскому краю.'},
+{id:'human',k:['менеджер','оператор','человек','живой','позвать','соединить','специалист','позовите человека','хочу с человеком','связаться с менеджером','связаться'],a:'👤 Подключаю менеджера в этом чате — напишите вопрос, и менеджер ответит здесь.\n\nЛибо позвоните: **+7 (918) 047-97-97**.',contactManager:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]},
+{id:'status',k:['статус заявки','проверить статус','номер заявки','статус моей заявки','моя заявка','проверить заявку','узнать статус','статус обращения','где моя заявка','как проверить заявку','статус','узнать статус заявки'],a:'Проверим статус вашей заявки.\n\nВведите номер заявки (формат **UGAI-XXXXXX-XXXX**) или телефон, с которым оформляли заявку.',statusForm:true},
+{id:'lead',k:['запис','заявк','оставить','консультац','перезвон','рассчитать','расчет','расчёт','хочу установить','нужен тахограф','оставить заявку','записаться на установку','записаться на калибровку','записаться на замену'],a:'Отлично! Оставьте контакты — перезвоним в течение 5 минут и рассчитаем стоимость под ваш автомобиль.',lead:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]},
+{id:'thanks',k:['спасибо','благодар','спс','пасиб','благодарю'],a:'Пожалуйста! 😊 Если появятся ещё вопросы — я на связи.'},
+{id:'bye',k:['пока','до свидания','прощай','всего доброго','до встречи'],a:'До свидания! Хорошего дня 🚛'}
+];
+
+function norm(s){return s.toLowerCase().replace(/ё/g,'е').replace(/с\s+к\s+з\s+и/g,'скзи').replace(/[^a-zа-я0-9\s]/gi,' ').replace(/\s+/g,' ').trim()}
+var ki=0;
+for(;ki<KB.length;ki++){var kk=KB[ki].k;for(var kj=0;kj<kk.length;kj++)kk[kj]=norm(kk[kj])}
+
+function findIntent(text){
+var t=norm(text),best=null,bestScore=0,isBooking=t.indexOf('запис')!==-1;
+for(var i=0;i<KB.length;i++){
+var it=KB[i],score=0;
+for(var j=0;j<it.k.length;j++){if(t.indexOf(it.k[j])!==-1)score+=it.k[j].length}
+if(score>0){
+if(it.id==='calib')score*=2.2;
+else if(it.id==='card')score*=2.0;
+else if(it.id==='glonass')score*=2.0;
+else if(it.id==='skzi'){if(t.indexOf('замен')!==-1)score*=2.2;else if(t.indexOf('установ')!==-1)score*=0.5;else score*=1.5}
+if(it.id==='lead'&&isBooking)score+=100;
+if(it.id==='what_tachograph')score+=40;
+}
+if(score>bestScore){bestScore=score;best=it}
+}
+return (best&&bestScore>=3)?best:null;
+}
+
+function fmt(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/🎤|🎙️?/gu, MIC_INLINE_HTML)
+    .replace(/\n/g,'<br>');
+}
+function fmtDur(sec){var m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+(s<10?'0':'')+s}
+
+var sendSVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91Z"/></svg>';
+var playIconSVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var pauseIconSVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+var QUICK_MAP={
+greet:['💰 Сколько стоит?','📝 Записаться','💬 Связаться с менеджером'],
+price:['📝 Записаться','⏱ Сроки','💬 Связаться с менеджером'],
+install:['📝 Записаться','💰 Цена','💬 Связаться с менеджером'],
+time:['📝 Записаться','💰 Цена','Выезд мастера','💬 Связаться с менеджером'],
+vyezd:['📝 Записаться','💰 Цена','⏱ Сроки','💬 Связаться с менеджером'],
+models:['Штрих М','АТОЛ Drive X','📝 Записаться'],
+calib:['📝 Записаться','Когда нужна калибровка?','💰 Цена','💬 Связаться с менеджером'],
+verify:['📝 Записаться','Периодичность поверки','💰 Цена','💬 Связаться с менеджером'],
+skzi:['Когда менять СКЗИ?','Цена замены СКЗИ','📝 Записаться','💬 Связаться с менеджером'],
+card:['Карта водителя','📄 Документы','💰 Цена','💬 Связаться с менеджером'],
+glonass:['📝 Записаться','💰 Цена','Что такое ГЛОНАСС?','💬 Связаться с менеджером'],
+fine:['📝 Установка тахографа','💰 Цена','💬 Связаться с менеджером'],
+rto:['📝 Установка тахографа','💰 Цена','💬 Связаться с менеджером'],
+docs:['💰 Цена','📝 Записаться','💬 Связаться с менеджером'],
+pay:['📝 Записаться','💰 Цена','💬 Связаться с менеджером'],
+who:['💰 Цена','⏱ Сроки','📝 Записаться','💬 Связаться с менеджером'],
+phone:['📝 Записаться','📋 Статус заявки','💬 Связаться с менеджером'],
+address:['💰 Цена','⏱ Сроки','📝 Записаться','💬 Связаться с менеджером'],
+hours:['💰 Цена','⏱ Сроки','📝 Записаться','💬 Связаться с менеджером'],
+warranty:['💰 Цена','⏱ Сроки','📝 Записаться','💬 Связаться с менеджером'],
+human:['💬 Связаться с менеджером','📝 Записаться','📋 Статус заявки'],
+thanks:['📋 Статус заявки','💬 Связаться с менеджером'],
+tech_errors:['Цена замены СКЗИ','📝 Записаться','💬 Связаться с менеджером'],
+what_tachograph:['💰 Цена','📝 Записаться','💬 Связаться с менеджером'],
+bye:[]
+};
+var QUICK_DEFAULT=['💰 Цена','📝 Записаться','💬 Связаться с менеджером'];
+function getQuickReplies(intentId){return QUICK_MAP[intentId]||QUICK_DEFAULT}
+
+var root=document.createElement('div');root.id='ugai-root';
+root.innerHTML=
+'<div class="ugai-fab-wrap">'+
+'<button class="ugai-fab" type="button" aria-label="Открыть чат Юг AI ассистент">'+fabLogoHTML+'</button>'+
+'</div>'+
+'<div class="ugai-win" role="dialog" aria-label="Юг AI ассистент" aria-hidden="true">'+
+'<div class="ugai-head">'+
+'<div class="ugai-ava" aria-hidden="true">'+avaLogoHTML+'</div>'+
+'<div class="ugai-head__info">'+
+'<div class="ugai-head__name">Юг AI ассистент</div>'+
+'<div class="ugai-head__status" id="ugai-head-status"><span class="ugai-dot"></span>Онлайн</div>'+
+'</div>'+
+'<a class="ugai-call-head" href="'+CFG.phoneHref+'" aria-label="Позвонить" title="Позвонить: '+CFG.phoneText+'">'+PHONE_SVG+'</a>'+
+'<button class="ugai-voice-toggle" type="button" aria-label="Включить озвучку">'+SPEAKER_OFF_SVG+'</button>'+
+'<button class="ugai-close" type="button" aria-label="Закрыть">×</button>'+
+'</div>'+
+'<div class="ugai-body" id="ugai-body"></div>'+
+'<div class="ugai-rec" id="ugai-rec">'+
+'<span class="ugai-rec__ico" aria-hidden="true">'+MIC_SVG+'</span>'+
+'<span class="ugai-rec__label"><span id="ugai-rec-label-txt">Запись</span> <span id="ugai-rec-time">0:00</span></span>'+
+'<span class="ugai-rec__text" id="ugai-rec-text">говорите...</span>'+
+'<button type="button" class="ugai-rec__btn ugai-rec__btn--cancel" id="ugai-rec-cancel" title="Отменить">✕</button>'+
+'<button type="button" class="ugai-rec__btn ugai-rec__btn--send" id="ugai-rec-send" title="Отправить">➤</button>'+
+'</div>'+
+'<form class="ugai-form" id="ugai-form" autocomplete="off">'+
+'<div class="ugai-input-wrap">'+
+'<input id="ugai-input" type="text" placeholder="'+PLACEHOLDER+'" aria-label="Ваш вопрос" enterkeyhint="send">'+
+'<div class="ugai-input-ph" id="ugai-input-ph">Введите вопрос или нажмите '+MIC_INLINE_HTML+' для записи</div>'+
+'</div>'+
+'<button type="button" class="ugai-action is-empty" id="ugai-action" aria-label="Записать голосовое сообщение">'+MIC_SVG+'</button>'+
+'</form>'+
+'<div class="ugai-bottom-actions">'+
+'<a class="ugai-b-act ugai-b-act--call" href="'+CFG.phoneHref+'" aria-label="Позвонить">📞 Позвонить</a>'+
+'<button class="ugai-b-act ugai-b-act--lead" type="button" id="ugai-bottom-lead" aria-label="Оставить заявку">📝 Заявка</button>'+
+'<button class="ugai-b-act ugai-b-act--mgr" type="button" id="ugai-bottom-manager" aria-label="Связаться с менеджером" title="Связаться с менеджером">💬 Менеджер</button>'+
+'</div>'+
+'<div class="ugai-foot">Юг AI ассистент</div>'+
+'</div>';
+document.body.appendChild(root);
+
+var fabWrap=root.querySelector('.ugai-fab-wrap');
+var lastSlotWidth=-1;
+function syncFabSlot(){
+var w=window.innerWidth;
+if(w===lastSlotWidth)return;
+lastSlotWidth=w;
+var slot=document.getElementById('mobAiSlot');
+if(w<=768&&slot){
+slot.classList.remove('is-ready');
+if(fabWrap.parentNode!==slot)slot.appendChild(fabWrap);
+root.classList.add('ugai-in-slot');
+}else{
+if(fabWrap.parentNode!==root)root.insertBefore(fabWrap,root.firstChild);
+var s=document.getElementById('mobAiSlot');
+if(s)s.classList.remove('is-ready');
+root.classList.remove('ugai-in-slot');
+}
+scheduleLegacyLabelFix();
+startRingFallbackMonitor();
+}
+syncFabSlot();
+window.addEventListener('resize',syncFabSlot,{passive:true});
+var slotWatch=setInterval(function(){
+var slot=document.getElementById('mobAiSlot');
+if(slot&&window.innerWidth<=768&&fabWrap.parentNode!==slot){slot.classList.remove('is-ready');lastSlotWidth=-1;syncFabSlot()}
+scheduleLegacyLabelFix();
+},700);
+setTimeout(function(){clearInterval(slotWatch)},7000);
+
+var ringRafId=null, ringCheckTimer=null;
+function getRingEls(){ var list=fabWrap.querySelectorAll('.ugai-ring'); return Array.prototype.slice.call(list); }
+function startRingFallbackMonitor(){
+  clearTimeout(ringCheckTimer);
+  ringCheckTimer=setTimeout(function(){
+    var rings=getRingEls(); if(!rings.length) return;
+    var r0=rings[0]; var t1='';
+    try{ t1=getComputedStyle(r0).transform || getComputedStyle(r0).webkitTransform || ''; }catch(e){}
+    setTimeout(function(){
+      var t2=''; try{ t2=getComputedStyle(r0).transform || getComputedStyle(r0).webkitTransform || ''; }catch(e){}
+      if(t1===t2) runRingRaf();
+    },260);
+  },350);
+}
+function runRingRaf(){
+  if(ringRafId) cancelAnimationFrame(ringRafId);
+  var rings=getRingEls(); if(!rings.length) return;
+  rings.forEach(function(r){ r.style.webkitAnimation='none'; r.style.animation='none'; });
+  var start=performance.now();
+  function frame(now){
+    var t=(now-start)/1000;
+    if(rings[0]){ var d1=(t/2.4)*360; rings[0].style.webkitTransform='rotate('+d1+'deg)'; rings[0].style.transform='rotate('+d1+'deg)'; }
+    if(rings[1]){ var d2=360-((t/3.2)*360)%360; rings[1].style.webkitTransform='rotate('+d2+'deg)'; rings[1].style.transform='rotate('+d2+'deg)'; }
+    if(rings[2]){ var d3=(t/4.2)*360; rings[2].style.webkitTransform='rotate('+d3+'deg)'; rings[2].style.transform='rotate('+d3+'deg)'; }
+    var logo=fabWrap.querySelector('.ugai-logo-frame');
+    if(logo){ var dy=Math.sin(t*1.75)*4; logo.style.webkitTransform='translateY('+dy.toFixed(2)+'px)'; logo.style.transform='translateY('+dy.toFixed(2)+'px)'; }
+    ringRafId=requestAnimationFrame(frame);
+  }
+  ringRafId=requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) startRingFallbackMonitor(); });
+
+try{
+  var mo=new MutationObserver(function(){ scheduleLegacyLabelFix(); });
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  setTimeout(function(){ mo.disconnect(); },8000);
+}catch(e){}
+scheduleLegacyLabelFix();
+setTimeout(scheduleLegacyLabelFix,1000);
+setTimeout(scheduleLegacyLabelFix,2500);
+
+var fab=fabWrap.querySelector('.ugai-fab');
+var win=root.querySelector('.ugai-win');
+var headStatusEl=root.querySelector('#ugai-head-status');
+var body=root.querySelector('#ugai-body');
+var form=root.querySelector('#ugai-form');
+var input=root.querySelector('#ugai-input');
+var inputPh=root.querySelector('#ugai-input-ph');
+var actionBtn=root.querySelector('#ugai-action');
+var closeBtn=root.querySelector('.ugai-close');
+var voiceToggle=root.querySelector('.ugai-voice-toggle');
+var bottomLeadBtn=root.querySelector('#ugai-bottom-lead');
+var bottomManagerBtn=root.querySelector('#ugai-bottom-manager');
+var recEl=root.querySelector('#ugai-rec');
+var recTimeEl=root.querySelector('#ugai-rec-time');
+var recLabelTxtEl=root.querySelector('#ugai-rec-label-txt');
+var recTextEl=root.querySelector('#ugai-rec-text');
+var recCancelBtn=root.querySelector('#ugai-rec-cancel');
+var recSendBtn=root.querySelector('#ugai-rec-send');
+
+var opened=false;
+var chatLog=[];
+var liveChatId=null;
+var liveLastId=0;
+var managerMode=false;
+var pollTimer=null;
+var previousAIChatId='';
+var lastUserMsgEl=null;
+
+var opOnline=false, opLastSeen=0, opActivity='', serverOffset=0;
+
+function formatPresence(online, lastSeen){
+  if(online) return 'в сети';
+  if(!lastSeen) return 'не в сети';
+  var now = Math.floor(Date.now()/1000) + serverOffset;
+  var diff = Math.max(0, now - lastSeen);
+  if(diff < 60) return 'был(а) в сети только что';
+  var m = Math.floor(diff/60);
+  if(m < 60) return 'был(а) в сети ' + m + ' мин назад';
+  var h = Math.floor(m/60);
+  if(h < 24) return 'был(а) в сети ' + h + ' ч назад';
+  var d = Math.floor(h/24);
+  return 'был(а) в сети ' + d + ' дн назад';
+}
+
+function setHeadStatus(text, mode){
+  if(!headStatusEl) return;
+  var color='#4ade80', shadow='#4ade80';
+  if(mode==='typing'){ color='#f39f00'; shadow='#f39f00'; }
+  else if(mode==='recording'){ color='#ff4d4d'; shadow='#ff4d4d'; }
+  else if(mode==='offline'){ color='#8c9bb5'; shadow='#8c9bb5'; }
+  headStatusEl.innerHTML='<span class="ugai-dot" style="background:'+color+';box-shadow:0 0 6px '+shadow+'"></span>'+esc(text);
+}
+
+function updateHeaderStatus(){
+  if(!managerMode){ setHeadStatus('Онлайн','online'); return; }
+  if(opActivity==='typing'){ setHeadStatus('печатает сообщение...','typing'); return; }
+  if(opActivity==='recording'){ setHeadStatus('записывает аудио...','recording'); return; }
+  setHeadStatus(formatPresence(opOnline, opLastSeen), opOnline?'online':'offline');
+}
+
+var clientActivity='';
+var clientActivityTimer=null;
+var lastActivityPush=0;
+
+function setClientActivity(act){
+  if(!managerMode){ clientActivity=''; return; }
+  clientActivity=act||'';
+  if(clientActivityTimer){ clearTimeout(clientActivityTimer); clientActivityTimer=null; }
+  if(clientActivity){
+    clientActivityTimer=setTimeout(function(){
+      clientActivity='';
+      if(managerMode && liveChatId) pollManagerChat();
+    }, 2800);
+  }
+  var now=Date.now();
+  if(act && (now-lastActivityPush>700)){
+    lastActivityPush=now;
+    if(managerMode && liveChatId) pollManagerChat();
+  }
+}
+
+function ticksText(st){ return (st==='read'||st==='delivered') ? '✓✓' : '✓'; }
+function setTickStatus(el, st){
+  el.setAttribute('data-status', st||'sent');
+  el.textContent=ticksText(st||'sent');
+}
+function attachMsgReceipt(el, msg){
+  if(!el || !msg || !msg.id) return;
+  el.setAttribute('data-msg-id', msg.id);
+  var t=el.querySelector('.ugai-ticks');
+  if(!t){
+    t=document.createElement('span');
+    t.className='ugai-ticks';
+    if(el.classList.contains('ugai-msg--voice')){
+      var dur=el.querySelector('.ugai-voice__dur');
+      if(dur) dur.appendChild(t); else el.appendChild(t);
+    } else {
+      el.appendChild(t);
+    }
+  }
+  t.style.display='inline-block';
+  setTickStatus(t, msg.status || 'sent');
+}
+function updateMessageStatus(id, st){
+  if(!id) return;
+  var el=root.querySelector('[data-msg-id="'+id+'"]');
+  if(!el) return;
+  var t=el.querySelector('.ugai-ticks');
+  if(t){ t.style.display='inline-block'; setTickStatus(t, st); }
+}
+
+function scroll(){ body.scrollTop = body.scrollHeight; }
+
+function removeQuick(){
+  var qs = body.querySelectorAll('.ugai-quick');
+  for(var i=0;i<qs.length;i++) qs[i].remove();
+}
+
+function saveHistoryToStorage(){
+  try{ localStorage.setItem(HIST_KEY,JSON.stringify({ts:Date.now(),messages:chatLog.slice(-HIST_MAX)})); }catch(e){}
+}
+function pushChat(role,text){
+  if(!text)return;
+  chatLog.push({role:role,text:String(text),ts:Date.now()});
+  if(chatLog.length>HIST_MAX)chatLog=chatLog.slice(-HIST_MAX);
+  saveHistoryToStorage();
+}
+
+function syncInputPlaceholder(){
+  if(!inputPh) return;
+  var hasText = input && input.value.trim().length > 0;
+  inputPh.classList.toggle('is-hidden', !!hasText);
+}
+if(inputPh){ inputPh.addEventListener('click', function(){ try{input.focus()}catch(e){} }); }
+
+/* Озвучка */
+var voiceEnabled=localStorage.getItem('ugai_voice_on')==='1';
+var currentAudio=null;
+function cleanForTTS(s){return String(s).replace(/\*\*(.+?)\*\*/g,'$1').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim()}
+function stopAudio(){
+  if(currentAudio){try{currentAudio.pause()}catch(e){}currentAudio=null}
+  if(window.speechSynthesis){try{window.speechSynthesis.cancel()}catch(e){}}
+  var playing=root.querySelectorAll('.ugai-msg__tts.is-playing');
+  for(var i=0;i<playing.length;i++)playing[i].classList.remove('is-playing');
+}
+function speakText(text,btn){
+  var clean=cleanForTTS(text);if(!clean)return;
+  if(clean.length>1000)clean=clean.slice(0,1000);
+  stopAudio();
+  if(!window.speechSynthesis)return;
+  if(btn)btn.classList.add('is-playing');
+  try{
+    var u=new SpeechSynthesisUtterance(clean);u.lang='ru-RU';u.rate=1.05;
+    u.onend=function(){if(btn)btn.classList.remove('is-playing')};
+    u.onerror=function(){if(btn)btn.classList.remove('is-playing')};
+    window.speechSynthesis.speak(u);
+  }catch(e){if(btn)btn.classList.remove('is-playing')}
+}
+function updateVoiceToggle(){
+  if(!voiceToggle)return;
+  voiceToggle.classList.toggle('is-on',voiceEnabled);
+  voiceToggle.setAttribute('aria-label',voiceEnabled?'Выключить озвучку':'Включить озвучку');
+  voiceToggle.innerHTML=voiceEnabled?SPEAKER_ON_SVG:SPEAKER_OFF_SVG;
+}
+if(voiceToggle){
+  voiceToggle.addEventListener('click',function(e){
+    e.stopPropagation();
+    voiceEnabled=!voiceEnabled;
+    localStorage.setItem('ugai_voice_on',voiceEnabled?'1':'0');
+    updateVoiceToggle();
+    if(!voiceEnabled)stopAudio();
+  });
+  updateVoiceToggle();
+}
+
+/* ==================== LIVE-ЧАТ ==================== */
+function getSavedLiveChatId(){ try{return localStorage.getItem('ugai_live_chat_id_v1')||''}catch(e){return''} }
+function clearSavedLiveChatId(){
+  liveChatId=null; liveLastId=0;
+  try{ localStorage.removeItem('ugai_live_chat_id_v1'); localStorage.removeItem('ugai_live_chat_ts_v1'); }catch(e){}
+}
+function ensureLiveChat(){
+  if(liveChatId)return Promise.resolve(liveChatId);
+  var saved=getSavedLiveChatId();
+  var fd=new FormData();
+  fd.append('action','ugai_chat_start');
+  fd.append('chat_id',saved||'');
+  fd.append('page',location.href);
+  return fetch(CFG.ajaxChatStart,{method:'POST',body:fd,credentials:'same-origin'})
+  .then(function(r){return r.json()})
+  .then(function(res){
+    if(res&&res.success&&res.data&&res.data.chat_id){
+      liveChatId=res.data.chat_id;
+      if(res.data.messages && res.data.messages.length){
+        res.data.messages.forEach(function(m){ if(m.id>liveLastId) liveLastId=m.id; });
+      }
+      if(res.data.operator_online !== undefined) opOnline = !!res.data.operator_online;
+      if(res.data.operator_last_seen !== undefined) opLastSeen = +res.data.operator_last_seen || 0;
+      if(res.data.operator_activity !== undefined) opActivity = res.data.operator_activity || '';
+      if(res.data.server_ts) serverOffset = res.data.server_ts - Math.floor(Date.now()/1000);
+      updateHeaderStatus();
+      try{
+        localStorage.setItem('ugai_live_chat_id_v1',liveChatId);
+        if(!localStorage.getItem('ugai_live_chat_ts_v1'))localStorage.setItem('ugai_live_chat_ts_v1',String(Date.now()));
+      }catch(e){}
+      return liveChatId;
+    }
+    return null;
+  }).catch(function(){return null});
+}
+
+function isUploadSuccess(res){
+  if(!res) return false;
+  if(res.success === true) return true;
+  if(res.ok === true) return true;
+  if(res.status === 'ok' || res.status === 'success') return true;
+  if(res.data && (res.data.id || res.data.file_url || res.data.message)) return true;
+  return false;
+}
+
+function uploadFileToManagerChat(file,kind){
+  return ensureLiveChat().then(function(cid){
+    if(!cid) return {success:false,error:'no_chat_id'};
+    var fd=new FormData();
+    fd.append('action','ugai_chat_upload');
+    fd.append('chat_id',cid);
+    if(kind) fd.append('kind',kind);
+    if(kind) fd.append('type',kind);
+    fd.append('file',file);
+    return fetch(CFG.ajaxChatUpload,{method:'POST',body:fd,credentials:'same-origin'})
+    .then(function(r){
+      return r.text().then(function(txt){
+        try{ return JSON.parse(txt); }
+        catch(e){ return {success:false,error:'bad_json',status:r.status,raw:String(txt).slice(0,300)}; }
+      });
+    }).catch(function(e){ return {success:false,error:'network',detail:String(e)}; });
+  });
+}
+
+function sendTextToManagerChat(text){
+  var msgEl = lastUserMsgEl;
+  return ensureLiveChat().then(function(cid){
+    if(!cid)return null;
+    var fd=new FormData();
+    fd.append('action','ugai_chat_send');
+    fd.append('chat_id',cid);
+    fd.append('text',text);
+    return fetch(CFG.ajaxChatSend,{method:'POST',body:fd,credentials:'same-origin'})
+    .then(function(r){
+      return r.text().then(function(txt){
+        try{ return JSON.parse(txt); }
+        catch(e){ return {success:false,error:'bad_json',raw:String(txt).slice(0,200)}; }
+      });
+    }).then(function(res){
+      if(res && res.success && res.data && res.data.message) attachMsgReceipt(msgEl, res.data.message);
+      return res;
+    }).catch(function(){return null});
+  });
+}
+
+function uploadAudioToManager(file){
+  var strategies = ['audio','file','voice',''];
+  var idx = 0;
+  function tryNext(){
+    if(idx >= strategies.length) return Promise.resolve(null);
+    var kind = strategies[idx++];
+    return uploadFileToManagerChat(file, kind).then(function(res){
+      if(isUploadSuccess(res)) return res;
+      return tryNext();
+    });
+  }
+  return tryNext();
+}
+
+function startManagerPolling(){
+  if(pollTimer) clearInterval(pollTimer);
+  pollManagerChat();
+  pollTimer = setInterval(pollManagerChat, 2500);
+}
+function stopManagerPolling(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+
+function pollManagerChat(){
+  if(!managerMode || !liveChatId) return;
+  var fd=new FormData();
+  fd.append('action','ugai_chat_poll');
+  fd.append('chat_id',liveChatId);
+  fd.append('last_id',String(liveLastId));
+  fd.append('activity', clientActivity || '');
+  fd.append('mark_read', (opened && document.visibilityState==='visible') ? '1' : '0');
+  fetch(CFG.ajaxChatPoll,{method:'POST',body:fd,credentials:'same-origin'})
+  .then(function(r){return r.json()})
+  .then(function(res){
+    if(res && res.success && res.data){
+      var data = res.data;
+      if(data.operator_online !== undefined) opOnline = !!data.operator_online;
+      if(data.operator_last_seen !== undefined) opLastSeen = +data.operator_last_seen || 0;
+      if(data.operator_activity !== undefined) opActivity = data.operator_activity || '';
+      if(data.server_ts) serverOffset = data.server_ts - Math.floor(Date.now()/1000);
+      updateHeaderStatus();
+      if(data.messages && data.messages.length){
+        data.messages.forEach(function(m){
+          if(m.id > liveLastId) liveLastId = m.id;
+          if(m.sender === 'operator') addOperatorMessage(m);
+          else if(m.sender === 'user') updateMessageStatus(m.id, m.status);
+        });
+      }
+      if(data.statuses){
+        for(var sid in data.statuses){
+          if(data.statuses.hasOwnProperty(sid)) updateMessageStatus(sid, data.statuses[sid]);
+        }
+      }
+    }
+  }).catch(function(){});
+}
+
+function addOperatorMessage(m){
+  if(!m) return;
+  if(m.type && m.type !== 'text'){
+    var el=document.createElement('div');
+    el.className='ugai-msg ugai-msg--bot ugai-msg--operator';
+    var inner='<div><b>👤 Менеджер:</b></div>';
+    if(m.type==='image') inner+='<a href="'+esc(m.file_url)+'" target="_blank" rel="noopener"><img src="'+esc(m.file_url)+'" alt="" style="max-width:100%;border-radius:10px;margin-top:6px"></a>';
+    else if(m.type==='video') inner+='<video src="'+esc(m.file_url)+'" controls playsinline style="max-width:100%;border-radius:10px;margin-top:6px"></video>';
+    else if(m.type==='audio') inner+='<audio src="'+esc(m.file_url)+'" controls style="max-width:100%;margin-top:6px"></audio>';
+    else inner+='<a class="ugai-btn" href="'+esc(m.file_url)+'" target="_blank" rel="noopener" style="margin-top:6px">📎 '+esc(m.file_name||'Файл')+'</a>';
+    el.innerHTML=inner;
+    body.appendChild(el);
+    scroll();
+    return;
+  }
+  addMsg('bot','👤 **Менеджер:** '+m.text,{noTts:false,extraClass:'ugai-msg--operator'});
+}
+
+function startManagerChat(){
+  if(managerMode){ input.focus(); return; }
+  managerMode = true;
+  opOnline=false; opLastSeen=0; opActivity='';
+  root.classList.add('ugai-manager-mode');
+  setHeadStatus('Подключение...','online');
+  addMsg('bot','👤 Подключаю менеджера...',{noTts:true});
+
+  previousAIChatId = liveChatId || getSavedLiveChatId() || '';
+  clearSavedLiveChatId();
+
+  ensureLiveChat().then(function(newCid){
+    if(!newCid){
+      if(previousAIChatId){
+        liveChatId = previousAIChatId;
+        try{ localStorage.setItem('ugai_live_chat_id_v1', previousAIChatId); }catch(e){}
+        return previousAIChatId;
+      }
+      return null;
+    }
+    return newCid;
+  }).then(function(finalCid){
+    if(!finalCid){
+      managerMode = false;
+      root.classList.remove('ugai-manager-mode');
+      updateHeaderStatus();
+      botReply('⚠️ Не удалось подключиться к менеджеру. Позвоните: '+CFG.phoneText,{noTts:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]});
+      return;
+    }
+    if(!managerMode) return;
+    startManagerPolling();
+    addMsg('bot','💬 Вы в чате с менеджером. Напишите сообщение текстом или нажмите 🎤 и запишите голосовое — менеджер его услышит.\n\nЧтобы вернуться к Юг AI ассистенту, нажмите кнопку ниже.',{
+      noTts:true,
+      quick:['🤖 Вернуться к ассистенту']
+    });
+  });
+}
+
+function stopManagerChat(){
+  managerMode = false;
+  root.classList.remove('ugai-manager-mode');
+  stopManagerPolling();
+  setClientActivity('');
+  opActivity='';
+  updateHeaderStatus();
+
+  if(previousAIChatId){
+    liveChatId = previousAIChatId;
+    liveLastId = 0;
+    try{ localStorage.setItem('ugai_live_chat_id_v1', previousAIChatId); }catch(e){}
+  }else{
+    liveChatId = null; liveLastId = 0;
+    try{ localStorage.removeItem('ugai_live_chat_id_v1'); localStorage.removeItem('ugai_live_chat_ts_v1'); }catch(e){}
+  }
+  previousAIChatId = '';
+  addMsg('bot','🤖 Вы вернулись к Юг AI ассистенту. Чем помочь?',{quick:QUICK_DEFAULT,noTts:true});
+}
+
+/* ==================== GIGACHAT ==================== */
+function askGigachat(question){
+  return new Promise(function(resolve){
+    var fd = new FormData();
+    fd.append('action', 'ugai_ask');
+    fd.append('question', question);
+    var hist = chatLog.slice(-6).map(function(m){
+      return { role: m.role === 'bot' ? 'assistant' : 'user', content: m.text };
+    });
+    try{ fd.append('history', JSON.stringify(hist)); }catch(e){}
+    fetch(CFG.ajaxAsk, { method:'POST', body: fd, credentials:'same-origin' })
+      .then(function(r){ return r.json().catch(function(){ return null; }); })
+      .then(function(res){
+        if(res && res.success && res.data && res.data.answer) resolve(String(res.data.answer).trim());
+        else resolve('');
+      }).catch(function(){ resolve(''); });
+  });
+}
+
+/* ==================== ФАЙЛ ДЛЯ АУДИО ==================== */
+function makeAudioFile(blob, mime){
+  var cleanMime = String(mime||'audio/webm').split(';')[0].trim().toLowerCase();
+  var ext = 'webm';
+  if(cleanMime.indexOf('mp4')!==-1 || cleanMime.indexOf('m4a')!==-1){ ext='m4a'; cleanMime='audio/mp4'; }
+  else if(cleanMime.indexOf('ogg')!==-1){ ext='ogg'; cleanMime='audio/ogg'; }
+  else if(cleanMime.indexOf('mpeg')!==-1 || cleanMime.indexOf('mp3')!==-1){ ext='mp3'; cleanMime='audio/mpeg'; }
+  else if(cleanMime.indexOf('wav')!==-1){ ext='wav'; cleanMime='audio/wav'; }
+  else { cleanMime='audio/webm'; ext='webm'; }
+  var fname = 'voice.'+ext;
+  try { return new File([blob], fname, {type: cleanMime}); }
+  catch(e) {
+    try { var f = new Blob([blob], {type: cleanMime}); f.name = fname; return f; }
+    catch(_e) { return blob; }
+  }
+}
+
+/* ==================== РАСПОЗНАВАНИЕ РЕЧИ ==================== */
+function recognizeVoiceServer(fileOrBlob, mime){
+  return new Promise(function(resolve){
+    var file = fileOrBlob;
+    try {
+      if(!file || !file.size){ resolve(''); return; }
+      if(!(file instanceof File)) file = makeAudioFile(file, mime);
+      var fd = new FormData();
+      fd.append('action', 'ugai_voice_recognize');
+      fd.append('file', file);
+      fetch(CFG.ajaxVoiceRecognize, {method:'POST', body:fd, credentials:'same-origin'})
+        .then(function(r){return r.json().catch(function(){return null})})
+        .then(function(res){
+          if(res && res.success && res.data && res.data.text) resolve(String(res.data.text).trim());
+          else resolve('');
+        }).catch(function(){ resolve(''); });
+    } catch(e){ resolve(''); }
+  });
+}
+
+var voiceState = {
+  active: false, mode: null, startTs: 0, timer: null,
+  sr: null, finalText: '', interimText: '', srError: '',
+  triedFallback: false, mr: null, stream: null, chunks: [],
+  cancel: false, mime: 'audio/webm'
+};
+
+function updateRecTimeUI(){
+  if(!voiceState.active) return;
+  var elapsed=Math.max(0,Math.round((Date.now()-voiceState.startTs)/1000));
+  if(recTimeEl) recTimeEl.textContent=fmtDur(elapsed);
+  if(elapsed>=60) stopBotVoice(false);
+}
+
+function startBotVoice(){
+  if(voiceState.active){ stopBotVoice(false); return; }
+  if(!window.isSecureContext&&location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){
+    botReply('🎤 Для записи голоса сайт должен работать по HTTPS. Напишите текстом или позвоните: '+CFG.phoneText,{noTts:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]});
+    return;
+  }
+  if(managerMode){
+    setClientActivity('recording');
+    startBotVoiceMR();
+    return;
+  }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR && !voiceState.triedFallback) startBotVoiceSR(SR);
+  else startBotVoiceMR();
+}
+
+function startBotVoiceSR(SR){
+  voiceState.active = true; voiceState.mode = 'sr';
+  voiceState.startTs = Date.now(); voiceState.finalText = ''; voiceState.interimText = ''; voiceState.srError = ''; voiceState.cancel = false;
+  if(managerMode) setClientActivity('recording');
+  if(recEl) recEl.classList.add('is-visible');
+  if(recTextEl) recTextEl.textContent = 'Говорите...';
+  if(recTimeEl) recTimeEl.textContent = '0:00';
+  if(recLabelTxtEl) recLabelTxtEl.textContent = 'Запись';
+  if(actionBtn){ actionBtn.classList.remove('is-empty'); actionBtn.classList.add('is-listening'); actionBtn.innerHTML = sendSVG; }
+  voiceState.timer = setInterval(updateRecTimeUI, 200);
+  try{
+    var sr = new SR(); voiceState.sr = sr;
+    sr.lang = 'ru-RU'; sr.continuous = false; sr.interimResults = true; sr.maxAlternatives = 1;
+    sr.onresult = function(ev){
+      var f='', i='';
+      for(var k=0;k<ev.results.length;k++){
+        var res = ev.results[k]; var t = res[0] ? res[0].transcript : '';
+        if(res.isFinal) f += t + ' '; else i += t + ' ';
+      }
+      if(f) voiceState.finalText = f.trim();
+      if(i) voiceState.interimText = i.trim();
+      var cur = (voiceState.finalText + ' ' + voiceState.interimText).trim();
+      if(recTextEl) recTextEl.textContent = cur ? ('«' + cur.slice(0,60) + '»') : 'Говорите...';
+    };
+    sr.onerror = function(ev){ voiceState.srError = (ev && ev.error) ? ev.error : 'unknown'; };
+    sr.onend = function(){ if(voiceState.mode === 'sr' && voiceState.active) finishBotVoiceSR(); };
+    sr.start();
+  }catch(e){ voiceState.srError = 'start_failed'; finishBotVoiceSR(); }
+}
+
+function finishBotVoiceSR(){
+  voiceState.active = false;
+  if(voiceState.timer){ clearInterval(voiceState.timer); voiceState.timer = null; }
+  if(recEl) recEl.classList.remove('is-visible');
+  updateActionButton();
+  if(managerMode) setClientActivity('');
+  if(voiceState.cancel) return;
+  var txt = (voiceState.finalText + ' ' + voiceState.interimText).trim();
+  var dur = Math.max(1, Math.round((Date.now() - voiceState.startTs) / 1000));
+  if(txt){
+    addRealVoiceBubble(dur, null, txt);
+    pushChat('user', '🎤 ' + txt);
+    processUserText(txt);
+    return;
+  }
+  var err = voiceState.srError;
+  if(err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture'){
+    botReply('🎤 Доступ к микрофону запрещён. Разрешите микрофон в настройках браузера или напишите вопрос текстом.',{noTts:true});
+    return;
+  }
+  if(err === 'network' || err === 'language-not-supported' || err === 'start_failed' || err === 'unknown'){
+    if(!voiceState.triedFallback){ voiceState.triedFallback = true; startBotVoiceMR(); return; }
+  }
+  botReply('🎤 Не удалось расслышать речь. Нажмите микрофон ещё раз и говорите ближе к микрофону.',{noTts:true});
+}
+
+function startBotVoiceMR(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    botReply('🎤 Запись голоса не поддерживается этим браузером. Напишите вопрос текстом или нажмите «Позвонить».',{noTts:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]});
+    return;
+  }
+  voiceState.mode = 'mr'; voiceState.active = true; voiceState.startTs = Date.now(); voiceState.cancel = false; voiceState.chunks = [];
+  if(managerMode) setClientActivity('recording');
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    if(!voiceState.active){ try{ stream.getTracks().forEach(function(t){t.stop()}); }catch(e){} return; }
+    voiceState.stream = stream;
+    var options = {}; var mime = 'audio/webm';
+    try {
+      if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')){ options.mimeType='audio/webm;codecs=opus'; mime='audio/webm;codecs=opus'; }
+      else if(MediaRecorder.isTypeSupported('audio/mp4')){ options.mimeType='audio/mp4'; mime='audio/mp4'; }
+      else if(MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')){ options.mimeType='audio/ogg;codecs=opus'; mime='audio/ogg;codecs=opus'; }
+    } catch(e){}
+    voiceState.mime = mime;
+    var mr; try{ mr = new MediaRecorder(stream, options); }catch(e){ mr = new MediaRecorder(stream); }
+    voiceState.mr = mr;
+    mr.ondataavailable = function(e){ if(e.data && e.data.size) voiceState.chunks.push(e.data); };
+    mr.onstop = function(){ finishBotVoiceMR(); };
+    mr.onerror = function(){ finishBotVoiceMR(); };
+    if(recEl) recEl.classList.add('is-visible');
+    if(recTextEl) recTextEl.textContent = 'Говорите...';
+    if(recTimeEl) recTimeEl.textContent = '0:00';
+    if(recLabelTxtEl) recLabelTxtEl.textContent = 'Запись';
+    if(actionBtn){ actionBtn.classList.remove('is-empty'); actionBtn.classList.add('is-listening'); actionBtn.innerHTML = sendSVG; }
+    voiceState.timer = setInterval(updateRecTimeUI, 200);
+    try{ mr.start(); }catch(e){ finishBotVoiceMR(); }
+  }).catch(function(){
+    voiceState.active = false;
+    if(managerMode) setClientActivity('');
+    updateActionButton();
+    botReply('🎤 Не удалось получить доступ к микрофону. Разрешите микрофон в настройках браузера или напишите вопрос текстом.',{noTts:true});
+  });
+}
+
+function stopBotVoice(cancel){
+  if(!voiceState.active) return;
+  voiceState.cancel = !!cancel;
+  if(managerMode) setClientActivity('');
+  if(voiceState.mode === 'sr' && voiceState.sr){ try{ voiceState.sr.stop(); }catch(e){} }
+  else if(voiceState.mode === 'mr' && voiceState.mr){ try{ voiceState.mr.stop(); }catch(e){ finishBotVoiceMR(); } }
+}
+
+function finishBotVoiceMR(){
+  voiceState.active = false;
+  if(voiceState.timer){ clearInterval(voiceState.timer); voiceState.timer=null; }
+  if(recEl) recEl.classList.remove('is-visible');
+  updateActionButton();
+  if(managerMode) setClientActivity('');
+  var cancel = voiceState.cancel;
+  var chunks = voiceState.chunks.slice();
+  var mime = voiceState.mime || 'audio/webm';
+  var dur = Math.max(1, Math.round((Date.now()-voiceState.startTs)/1000));
+  if(voiceState.stream){ try{ voiceState.stream.getTracks().forEach(function(t){t.stop()}); }catch(e){} }
+  voiceState.mr = null; voiceState.stream = null; voiceState.chunks = [];
+  if(cancel) return;
+  if(!chunks.length){ botReply('🎤 Запись пустая. Нажмите микрофон и попробуйте ещё раз.',{noTts:true}); return; }
+  var blob; try { blob = new Blob(chunks, {type:mime}); } catch(e){ blob = new Blob(chunks); }
+  if(!blob.size){ botReply('🎤 Запись пустая. Нажмите микрофон и попробуйте ещё раз.',{noTts:true}); return; }
+  var file = makeAudioFile(blob, mime);
+  if(managerMode){
+    var voiceBubbleEl = addRealVoiceBubble(dur, blob, 'Голосовое сообщение менеджеру');
+    pushChat('user', '🎤 Голосовое сообщение');
+    showAnalyzing('Отправляю голосовое менеджеру...');
+    uploadAudioToManager(file).then(function(res){
+      if(isUploadSuccess(res)){
+        hideAnalyzing();
+        if(res && res.data && res.data.message) attachMsgReceipt(voiceBubbleEl, res.data.message);
+        return;
+      }
+      return recognizeVoiceServer(file, mime).then(function(txt){
+        hideAnalyzing();
+        var msg = txt ? '🎤 Голосовое сообщение: ' + txt : '🎤 Клиент записал голосовое сообщение, но аудио не загрузилось. Свяжитесь с клиентом в чате.';
+        return sendTextToManagerChat(msg).then(function(textRes){
+          if(!(textRes && textRes.success)){
+            botReply('⚠️ Не удалось отправить голосовое менеджеру. Напишите текстом или позвоните: '+CFG.phoneText,{noTts:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]});
+          }
+        });
+      });
+    }).catch(function(){
+      hideAnalyzing();
+      botReply('⚠️ Не удалось отправить голосовое менеджеру. Напишите текстом или позвоните: '+CFG.phoneText,{noTts:true,buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}]});
+    });
+    return;
+  }
+  showAnalyzing('Распознаю речь...');
+  recognizeVoiceServer(file, mime).then(function(txt){
+    hideAnalyzing();
+    if(txt){
+      addRealVoiceBubble(dur, blob, txt);
+      pushChat('user', '🎤 ' + txt);
+      processUserText(txt);
+    } else {
+      addRealVoiceBubble(dur, blob, 'Голосовое сообщение');
+      botReply('🎤 Не удалось распознать речь. Нажмите микрофон ещё раз или напишите вопрос текстом.',{noTts:true});
+    }
+  });
+}
+
+/* ==================== UI-ХЕЛПЕРЫ ==================== */
+var typingEl = null;
+function showTyping(){
+  hideTyping();
+  typingEl = document.createElement('div');
+  typingEl.className = 'ugai-msg ugai-msg--bot ugai-typing';
+  typingEl.innerHTML = '<span></span><span></span><span></span>';
+  body.appendChild(typingEl);
+  scroll();
+}
+function hideTyping(){ if(typingEl){ typingEl.remove(); typingEl=null; } }
+
+var analyzingEl = null;
+function showAnalyzing(text){
+  hideAnalyzing();
+  analyzingEl = document.createElement('div');
+  analyzingEl.className = 'ugai-analyzing';
+  analyzingEl.innerHTML = '<div class="ugai-analyzing__spin"></div><div class="ugai-analyzing__text">'+esc(text)+'</div>';
+  body.appendChild(analyzingEl);
+  scroll();
+}
+function hideAnalyzing(){ if(analyzingEl){ analyzingEl.remove(); analyzingEl=null; } }
+
+function makeBarsHTML(){
+  var h='';
+  for(var i=0;i<24;i++){
+    var hh = 6 + Math.floor(Math.random()*14);
+    h += '<span class="ugai-voice__bar" style="height:'+hh+'px"></span>';
+  }
+  return h;
+}
+
+function addRealVoiceBubble(dur, blob, text){
+  var el = document.createElement('div');
+  el.className = 'ugai-msg ugai-msg--user ugai-msg--voice';
+  el.innerHTML = '<button class="ugai-voice__play" type="button" aria-label="Воспроизвести">'+playIconSVG+'</button>'+
+    '<div class="ugai-voice__wave"><div class="ugai-voice__bars">'+makeBarsHTML()+'</div>'+
+    '<div class="ugai-voice__txt">'+esc(text||'Голосовое сообщение')+'</div></div>'+
+    '<span class="ugai-voice__dur">'+fmtDur(dur)+'<span class="ugai-ticks" data-status="sent" style="display:none">✓</span></span>';
+  var playBtn = el.querySelector('.ugai-voice__play');
+  if(blob){
+    var url = URL.createObjectURL(blob);
+    var audio = new Audio();
+    audio.src = url;
+    playBtn.addEventListener('click', function(){
+      if(audio.paused){
+        audio.play().then(function(){ el.classList.add('ugai-voice--playing'); playBtn.innerHTML = pauseIconSVG; }).catch(function(){});
+      } else {
+        audio.pause(); el.classList.remove('ugai-voice--playing'); playBtn.innerHTML = playIconSVG;
+      }
+    });
+    audio.addEventListener('ended', function(){ el.classList.remove('ugai-voice--playing'); playBtn.innerHTML = playIconSVG; });
+    audio.addEventListener('error', function(){ el.classList.remove('ugai-voice--playing'); playBtn.innerHTML = playIconSVG; });
+  } else { playBtn.style.display = 'none'; }
+  body.appendChild(el);
+  scroll();
+  lastUserMsgEl = el;
+  return el;
+}
+
+function addMsg(role, text, opts){
+  opts = opts || {};
+  var el = document.createElement('div');
+  el.className = 'ugai-msg ugai-msg--' + role;
+  if(opts.extraClass) el.classList.add(opts.extraClass);
+  el.innerHTML = fmt(text);
+  if(role === 'user'){
+    var t = document.createElement('span');
+    t.className = 'ugai-ticks'; t.setAttribute('data-status', 'sent'); t.textContent = '✓'; t.style.display = 'none';
+    el.appendChild(t);
+    lastUserMsgEl = el;
+  }
+  if(role === 'bot' && !opts.noTts){
+    var ttsBtn = document.createElement('button');
+    ttsBtn.type = 'button'; ttsBtn.className = 'ugai-msg__tts'; ttsBtn.setAttribute('aria-label','Озвучить');
+    ttsBtn.innerHTML = SPEAKER_SMALL_SVG;
+    ttsBtn.addEventListener('click', function(){ speakText(text, ttsBtn); });
+    el.appendChild(ttsBtn);
+  }
+  body.appendChild(el);
+  scroll();
+  pushChat(role, text);
+  return el;
+}
+
+function addButtons(list){
+  if(!list || !list.length) return;
+  var wrap = document.createElement('div'); wrap.className = 'ugai-btns';
+  list.forEach(function(b){
+    var a = document.createElement('a'); a.className = 'ugai-btn'; a.href = b.href;
+    if(b.href && b.href.indexOf('http')===0){ a.target='_blank'; a.rel='noopener'; }
+    a.textContent = b.label; wrap.appendChild(a);
+  });
+  body.appendChild(wrap); scroll();
+}
+
+function addQuick(list){
+  removeQuick();
+  var wrap = document.createElement('div'); wrap.className = 'ugai-quick';
+  list.forEach(function(text){
+    var btn = document.createElement('button'); btn.type='button'; btn.className='ugai-quick__btn'; btn.innerHTML=fmt(text);
+    btn.addEventListener('click', function(){ removeQuick(); addMsg('user', text); processUserText(text); });
+    wrap.appendChild(btn);
+  });
+  body.appendChild(wrap); scroll();
+}
+
+function botReply(text, opts){
+  opts = opts || {};
+  addMsg('bot', text, {noTts: opts.noTts, extraClass: opts.extraClass});
+  if(opts.buttons) addButtons(opts.buttons);
+  if(opts.quick) addQuick(opts.quick);
+  if(voiceEnabled && !opts.noTts) speakText(text);
+}
+
+function updateActionButton(){
+  if(!actionBtn) return;
+  if(voiceState.active){
+    actionBtn.classList.remove('is-empty'); actionBtn.classList.add('is-listening'); actionBtn.innerHTML = sendSVG;
+    actionBtn.setAttribute('aria-label','Остановить запись');
+  } else {
+    var hasText = input && input.value.trim().length > 0;
+    actionBtn.classList.toggle('is-empty', !hasText);
+    actionBtn.classList.remove('is-listening');
+    actionBtn.innerHTML = hasText ? sendSVG : MIC_SVG;
+    actionBtn.setAttribute('aria-label', hasText ? 'Отправить сообщение' : 'Записать голосовое сообщение');
+  }
+  syncInputPlaceholder();
+}
+
+/* ==================== ЛОГИКА ДИАЛОГА ==================== */
+function submitText(){
+  var txt = input.value.trim();
+  if(!txt) return;
+  input.value=''; updateActionButton(); syncInputPlaceholder();
+  if(managerMode) setClientActivity('');
+  addMsg('user', txt);
+  processUserText(txt);
+}
+
+function processUserText(text){
+  if(!text) return;
+  if(text === '🤖 Вернуться к ассистенту' || text === '🤖 Вернуться к роботу'){ removeQuick(); stopManagerChat(); return; }
+  removeQuick();
+  if(managerMode){ sendTextToManagerChat(text); return; }
+  var intent = findIntent(text);
+  if(intent){
+    if(intent.contactManager){ startManagerChat(); return; }
+    if(intent.lead){ botReply(intent.a, {quick: getQuickReplies(intent.id), buttons: intent.buttons}); showLeadForm(); return; }
+    if(intent.statusForm){ botReply(intent.a, {quick: getQuickReplies(intent.id), buttons: intent.buttons}); showStatusForm(); return; }
+    botReply(intent.a, {quick: getQuickReplies(intent.id), buttons: intent.buttons});
+    return;
+  }
+  showTyping();
+  askGigachat(text).then(function(ans){
+    hideTyping();
+    if(ans) botReply(ans, {quick: QUICK_DEFAULT});
+    else botReply('Не могу ответить на этот вопрос. Позвоните: '+CFG.phoneText, {buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}], quick: QUICK_DEFAULT});
+  });
+}
+
+/* ==================== ФОРМА ЗАЯВКИ ==================== */
+function showLeadForm(){
+  var el = document.createElement('div'); el.className = 'ugai-lead';
+  el.innerHTML =
+    '<div class="ugai-lead__t">Оставьте заявку — перезвоним в течение 5 минут</div>'+
+    '<input class="ugai-lead__in" type="text" placeholder="Ваше имя" data-field="name">'+
+    '<input class="ugai-lead__in" type="tel" placeholder="Телефон *" data-field="phone">'+
+    '<input class="ugai-lead__in" type="text" placeholder="Комментарий (марка авто, услуга)" data-field="comment">'+
+    '<button class="ugai-lead__btn" type="button">Отправить заявку</button>'+
+    '<div class="ugai-lead__err"></div>'+
+    '<div class="ugai-lead__or">или позвоните нам</div>'+
+    '<a class="ugai-lead__call" href="'+CFG.phoneHref+'">'+PHONE_SVG+' '+CFG.phoneText+'</a>';
+  body.appendChild(el); scroll();
+  var btn = el.querySelector('.ugai-lead__btn'); var errEl = el.querySelector('.ugai-lead__err');
+  btn.addEventListener('click', function(){
+    var name = el.querySelector('[data-field="name"]').value.trim();
+    var phone = el.querySelector('[data-field="phone"]').value.trim();
+    var comment = el.querySelector('[data-field="comment"]').value.trim();
+    errEl.textContent = '';
+    if(!phone || phone.replace(/\D/g,'').length < 10){ errEl.textContent = 'Укажите телефон полностью'; return; }
+    btn.disabled = true; btn.textContent = 'Отправляем...';
+    var fd = new FormData();
+    fd.append('action', 'ugai_lead'); fd.append('name', name); fd.append('phone', phone); fd.append('comment', comment); fd.append('page', location.href);
+    fetch(CFG.ajaxLead, {method:'POST', body:fd, credentials:'same-origin'})
+      .then(function(r){return r.json()})
+      .then(function(res){
+        if(res && res.success){
+          el.innerHTML = '<div class="ugai-lead__t">✅ Заявка принята! Мы перезвоним в течение 5 минут.</div>'+
+            (res.data && res.data.id ? '<div class="ugai-lead__or">Номер заявки: <b>'+esc(res.data.id)+'</b></div>' : '');
+        } else { btn.disabled = false; btn.textContent = 'Отправить заявку'; errEl.textContent = 'Не удалось отправить. Позвоните нам.'; }
+      })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; errEl.textContent = 'Ошибка сети. Позвоните нам.'; });
+  });
+}
+
+/* ==================== ФОРМА СТАТУСА ==================== */
+function showStatusForm(){
+  var el = document.createElement('div'); el.className = 'ugai-status-form';
+  el.innerHTML =
+    '<div class="ugai-status__t">Проверка статуса заявки</div>'+
+    '<input class="ugai-status__in" type="text" placeholder="Номер заявки UGAI-XXXXXX-XXXX или телефон">'+
+    '<button class="ugai-status__btn" type="button">Проверить</button>'+
+    '<div class="ugai-status__err"></div>';
+  body.appendChild(el); scroll();
+  var btn = el.querySelector('.ugai-status__btn'); var errEl = el.querySelector('.ugai-status__err'); var inp = el.querySelector('.ugai-status__in');
+  btn.addEventListener('click', function(){
+    var q = inp.value.trim(); errEl.textContent = '';
+    if(!q){ errEl.textContent='Введите номер или телефон'; return; }
+    btn.disabled = true; btn.textContent = 'Проверяем...';
+    var fd = new FormData(); fd.append('action','ugai_status'); fd.append('query', q);
+    fetch(CFG.ajaxStatus, {method:'POST', body:fd, credentials:'same-origin'})
+      .then(function(r){return r.json()})
+      .then(function(res){
+        btn.disabled=false; btn.textContent='Проверить';
+        if(res && res.success && res.data){
+          var d = res.data;
+          var html = '<div class="ugai-status__t">Статус заявки</div><div style="font-size:12.5px;color:#e2e8f5;line-height:1.6;margin-top:4px">';
+          if(d.id) html += '<div><b>Номер:</b> ' + esc(d.id) + '</div>';
+          if(d.status) html += '<div><b>Статус:</b> ' + esc(d.status) + '</div>';
+          if(d.name) html += '<div><b>Имя:</b> ' + esc(d.name) + '</div>';
+          if(d.service) html += '<div><b>Услуга:</b> ' + esc(d.service) + '</div>';
+          if(d.created_at) html += '<div><b>Создана:</b> ' + esc(d.created_at) + '</div>';
+          html += '</div>'; el.innerHTML = html;
+        } else errEl.textContent = 'Заявка не найдена. Проверьте номер или телефон.';
+      }).catch(function(){ btn.disabled=false; btn.textContent='Проверить'; errEl.textContent = 'Ошибка сети. Попробуйте позже.'; });
+  });
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); btn.click(); } });
+}
+
+/* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
+function loadHistory(){
+  try{
+    var raw=localStorage.getItem(HIST_KEY); if(!raw)return;
+    var data=JSON.parse(raw);
+    if(!data||!data.ts||(Date.now()-data.ts)>HIST_TTL_MS){localStorage.removeItem(HIST_KEY);return;}
+    if(Array.isArray(data.messages)&&data.messages.length){
+      data.messages.forEach(function(m){
+        if(m&&m.role&&m.text){
+          chatLog.push({role:m.role,text:m.text,ts:m.ts||Date.now()});
+          var el=document.createElement('div'); el.className='ugai-msg ugai-msg--'+(m.role==='bot'?'bot':'user'); el.innerHTML=fmt(m.text);
+          body.appendChild(el);
+        }
+      });
+      scroll();
+    }
+  }catch(e){}
+}
+
+function openChat(){
+  if(opened)return;
+  opened=true;
+  win.classList.add('is-open'); win.setAttribute('aria-hidden','false'); root.classList.add('ugai-mobile-open');
+  if(!chatLog.length) botReply('Здравствуйте! 👋 Я Юг AI ассистент компании «ЮГИнновация».\n\nЗадайте вопрос текстом или голосом — нажмите 🎤 в поле ввода. Также можете нажать «Оставить заявку», «Связаться с менеджером» или «Позвонить».',{quick:QUICK_DEFAULT,noTts:true});
+}
+function closeChat(){
+  if(!opened)return;
+  opened=false;
+  win.classList.remove('is-open'); win.setAttribute('aria-hidden','true'); root.classList.remove('ugai-mobile-open');
+  stopBotVoice(true); stopAudio(); try{ input.blur(); }catch(e){}
+}
+
+fab.addEventListener('click',function(){openChat()});
+closeBtn.addEventListener('click',function(){closeChat()});
+form.addEventListener('submit',function(e){e.preventDefault();submitText()});
+input.addEventListener('input',function(){
+  updateActionButton(); syncInputPlaceholder();
+  if(managerMode){ if(input.value.trim()) setClientActivity('typing'); else setClientActivity(''); }
+});
+actionBtn.addEventListener('click',function(){
+  if(voiceState.active){stopBotVoice(false);return;}
+  if(input.value.trim()){submitText();} else {startBotVoice();}
+});
+bottomLeadBtn.addEventListener('click',function(){
+  removeQuick(); addMsg('user','📝 Оставить заявку');
+  botReply('Отлично! Оставьте контакты — перезвоним в течение 5 минут и рассчитаем стоимость под ваш автомобиль.',{quick:['📞 Позвонить'],buttons:[{label:'📞 Позвонить',href:CFG.phoneHref}],noTts:true});
+  showLeadForm();
+});
+bottomManagerBtn.addEventListener('click',function(){ removeQuick(); startManagerChat(); });
+recCancelBtn.addEventListener('click',function(){stopBotVoice(true)});
+recSendBtn.addEventListener('click',function(){stopBotVoice(false)});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&opened){closeChat();} });
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible' && managerMode && liveChatId) pollManagerChat(); });
+
+setInterval(updateHeaderStatus, 20000);
+loadHistory(); updateActionButton(); syncInputPlaceholder();
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',mountUGAI)}
+else{mountUGAI()}
+})();
+</script>
